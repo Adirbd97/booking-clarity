@@ -72,3 +72,12 @@ describe("Island Saver (free 7 days+, 50% from 24h to 7 days, then 100%)", () =>
     assert.equal(feeFor(ROOM, "2027-03-14T14:01"), 6400);
   });
 });
+
+describe("Time zone independence", () => {
+  // New York switches to daylight saving time on 14 March 2027,
+  // between this cancellation time and check-in. If the code used the
+  // computer's local time instead of Cebu time, this would give 47 hours.
+  test("48h before check-in is exactly 48 hours, even across a US clock change", () => {
+    assert.equal(hoursBeforeCheckIn("2027-03-13T14:00"), 48);
+  });
+});

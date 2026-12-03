@@ -9,7 +9,14 @@ on:
 
 jobs:
   test:
+    # Run the same tests 4 times, as if the computer were in a different time zone.
+    strategy:
+      matrix:
+        tz: [Asia/Manila, UTC, Europe/London, America/New_York]
+    name: Tests (${{ matrix.tz }})
     runs-on: ubuntu-latest
+    env:
+      TZ: ${{ matrix.tz }}
     steps:
       - name: Get the code
         uses: actions/checkout@v4
