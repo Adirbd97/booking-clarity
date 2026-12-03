@@ -1,0 +1,9 @@
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  line-height: 1.5;
+  color: #1f2933;
+  background-color: #f5f7fa;
+}
