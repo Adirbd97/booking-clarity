@@ -48,6 +48,8 @@ All hotel names, room rates, and cancellation policies used in
 this version are fictional and intended for demonstration and
 testing purposes.
 
+Cancelling after check-in time is treated as a no-show and charged the full stay. This jump (50% → 100% one minute after check-in for Harbor View) is an assumption to be verified against real hotel policies.
+
 ## Future Improvements
 
 - Research and document real hotel cancellation policies.
