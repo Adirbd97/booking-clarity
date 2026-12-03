@@ -4,18 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking Clarity</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-    <link rel="stylesheet" href="style.css">
 <body>
-  <h1>Booking Clarity</h1>
-  <p>Your stay: check-in <strong>Monday 15 March 2027, 2:00 PM</strong>, 2 nights, Cebu.<br>
-     All times are Cebu time (UTC+8). Both rooms are fictional examples.</p>
+  <header class="site-header">
+    <div class="container">
+      <p class="logo">Booking<span>Clarity</span></p>
+      <h1>Know what cancelling will cost before you decide.</h1>
+    </div>
+  </header>
 
-  <label for="cancel-at">When would you cancel?</label>
-  <input type="datetime-local" id="cancel-at" value="2027-03-10T10:00">
-  <button id="check">Show fees</button>
+  <main class="container">
+    <section class="card stay-info" aria-label="Your stay">
+      <p class="eyebrow">Your stay</p>
+      <p class="stay-main">Cebu, Philippines · 2 nights</p>
+      <p>Check-in <strong>Monday 15 March 2027, 2:00 PM</strong></p>
+      <p class="note">All times are Cebu time (UTC+8).</p>
+    </section>
 
-  <div id="results"></div>
+    <section class="card search">
+      <label for="cancel-at">When would you cancel?</label>
+      <div class="search-row">
+        <input type="datetime-local" id="cancel-at" value="2027-03-10T10:00">
+        <button id="check">Show fees</button>
+      </div>
+    </section>
+
+    <div id="results" aria-live="polite"></div>
+  </main>
+
+  <footer class="container site-footer">
+    <p>Demo data: both rooms and their policies are fictional. Prices in Philippine pesos (PHP).</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>
