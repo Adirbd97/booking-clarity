@@ -8,8 +8,7 @@ and compare hotel cancellation fees before making a booking decision.
 Hotel cancellation policies can be confusing, especially when
 comparing different room rates and cancellation deadlines.
 
-Booking Clarity calculates and compares cancellation fees based
-on the selected check-in and cancellation date and time.
+Booking Clarity calculates and compares cancellation fees for a fixed example stay (check-in on 15 March 2027 at 14:00 Cebu time, 2 nights), based on the cancellation date and time the user selects.
 
 ## Features
 
@@ -29,7 +28,7 @@ on the selected check-in and cancellation date and time.
 
 1. Download or clone this repository.
 2. Open `index.html` in your web browser.
-3. Select the check-in and cancellation date and time.
+3. Select the date and time you would cancel (the check-in date is fixed in this version).
 4. View and compare the calculated cancellation fees.
 
 No additional dependencies or installation are required.
