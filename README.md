@@ -2,6 +2,8 @@
 
 A lightweight web application that helps travelers understand
 and compare hotel cancellation fees before making a booking decision.
+![Tests](https://github.com/Adirbd97/booking-clarity/actions/workflows/tests.yml/badge.svg)
+
 
 ## Project Overview
 
