@@ -1,3 +1,8 @@
 # Screenshots of third-party websites are kept locally, not published
 research/evidence/
 research/spike-response.json
+
+# Cloudflare Worker: local build files and local secrets
+.wrangler/
+.dev.vars
+node_modules/
