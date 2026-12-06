@@ -1,0 +1,4 @@
+# Cloudflare Worker settings for the Booking Clarity API.
+name = "booking-clarity-api"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
