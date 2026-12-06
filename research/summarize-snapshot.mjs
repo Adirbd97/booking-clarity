@@ -1,4 +1,4 @@
-// Prints a one-line summary per hotel from a saved LiteAPI rates response.
+// Prints a summary per hotel and board type from a saved LiteAPI rates response.
 // Usage (from the project folder):
 //   node research/summarize-snapshot.mjs research/spike-response.json
 
@@ -16,11 +16,14 @@ if (!file) {
 const text = fs.readFileSync(file, "utf8").replace(/^﻿/, "");
 const summaries = summarizeRates(JSON.parse(text));
 
-console.table(summaries.map(h => ({
+// One row per hotel and board type.
+const rows = summaries.flatMap(h => h.comparisons.map(c => ({
   hotel: h.hotelId,
-  offers: h.offerCount,
-  refundable: h.cheapestRefundable?.price,
-  nonRefundable: h.cheapestNonRefundable?.price,
-  flexibilityCost: h.flexibilityCost,
-  freeUntilUTC: h.cheapestRefundable?.freeCancellationUntil
+  board: c.board,
+  offers: c.offerCount,
+  refundable: c.cheapestRefundable?.price,
+  nonRefundable: c.cheapestNonRefundable?.price,
+  flexibilityCost: c.flexibilityCost,
+  freeUntilUTC: c.cheapestRefundable?.freeCancellationUntil
 })));
+console.table(rows);
