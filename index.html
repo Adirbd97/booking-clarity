@@ -15,11 +15,34 @@
   </header>
 
   <main class="container">
-    <section class="card stay-info" aria-label="Your stay">
-      <p class="eyebrow">Your stay</p>
+    <!-- Part 1: live hotel comparison (data from our Worker / LiteAPI sandbox) -->
+    <section class="card search live-search" aria-labelledby="live-title">
+      <p class="eyebrow">Live hotel rates · Cebu City</p>
+      <h2 id="live-title" class="section-title">Is flexible worth it?</h2>
+      <p class="note">Compare the cheapest free-cancellation rate with the cheapest non-refundable rate, for the same board type.</p>
+      <div class="date-fields">
+        <div>
+          <label for="live-checkin">Check-in</label>
+          <input type="date" id="live-checkin" value="2027-01-26">
+        </div>
+        <div>
+          <label for="live-checkout">Check-out</label>
+          <input type="date" id="live-checkout" value="2027-01-28">
+        </div>
+        <button id="live-compare">Compare hotels</button>
+      </div>
+      <p class="note">2 adults, 1 room. Prices in Philippine pesos (PHP).</p>
+    </section>
+
+    <div id="live-results" aria-live="polite"></div>
+
+    <!-- Part 2: cancellation fee calculator with fictional example rooms -->
+    <section class="card stay-info calculator-intro" aria-label="Example stay">
+      <p class="eyebrow">Fee calculator · example rooms</p>
+      <h2 class="section-title">How much would cancelling cost?</h2>
       <p class="stay-main">Cebu, Philippines · 2 nights</p>
       <p>Check-in <strong>Monday 15 March 2027, 2:00 PM</strong></p>
-      <p class="note">All times are Cebu time (UTC+8).</p>
+      <p class="note">All times are Cebu time (UTC+8). These two rooms are fictional examples.</p>
     </section>
 
     <section class="card search">
@@ -34,10 +57,12 @@
   </main>
 
   <footer class="container site-footer">
-    <p>Demo data: both rooms and their policies are fictional. Prices in Philippine pesos (PHP).</p>
+    <p>Live rates: LiteAPI sandbox (test environment). They are not bookable prices and can change at any time.
+       Calculator rooms and policies are fictional.</p>
   </footer>
 
   <script src="fees.js"></script>
   <script src="app.js"></script>
+  <script src="live.js"></script>
 </body>
 </html>

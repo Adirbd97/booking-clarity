@@ -232,3 +232,115 @@ button:focus-visible {
     font-size: 1.4rem;
   }
 }
+
+/* ---------- Section titles ---------- */
+.section-title {
+  margin: 4px 0 4px;
+  font-size: 1.3rem;
+}
+
+.calculator-intro {
+  margin-top: 32px;
+}
+
+/* ---------- Live search form ---------- */
+.date-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.date-fields > div {
+  flex: 1;
+  min-width: 160px;
+}
+
+.date-fields input {
+  width: 100%;
+}
+
+/* ---------- Live results ---------- */
+.warning {
+  background-color: var(--orange-bg);
+  color: var(--text);
+  border-left: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.loading {
+  color: var(--muted);
+}
+
+.hotel-list {
+  display: grid;
+  gap: 16px;
+}
+
+.hotel {
+  margin-bottom: 0; /* the grid gap already spaces the hotel cards */
+}
+
+.hotel h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.stars {
+  color: #e8a300;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.board {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.board-head h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.board-head .badge {
+  margin-bottom: 0;
+}
+
+.offer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offer strong {
+  font-size: 1.1rem;
+}
+
+.offer-detail {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.offer-detail strong {
+  color: var(--text);
+}
+
+.badge-neutral {
+  color: var(--muted);
+  background-color: var(--bg);
+}

@@ -18,26 +18,34 @@ const SEARCH = {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-
-    if (url.pathname === "/") {
-      return Response.json({
-        message: "Hello from Booking Clarity",
-        time: new Date().toISOString()
-      });
-    }
-
-    if (url.pathname === "/hotels") {
-      return getHotels(env);
-    }
-
-    if (url.pathname === "/rates") {
-      return getRates(env, url.searchParams.get("checkin"), url.searchParams.get("checkout"));
-    }
-
-    return Response.json({ error: "Not found" }, { status: 404 });
+    const response = await handleRequest(request, env);
+    // CORS: lets web pages on other addresses (like our GitHub Pages site) read the response.
+    // The responses contain no secrets, so any page may read them.
+    response.headers.set("Access-Control-Allow-Origin", "*");
+    return response;
   }
 };
+
+async function handleRequest(request, env) {
+  const url = new URL(request.url);
+
+  if (url.pathname === "/") {
+    return Response.json({
+      message: "Hello from Booking Clarity",
+      time: new Date().toISOString()
+    });
+  }
+
+  if (url.pathname === "/hotels") {
+    return getHotels(env);
+  }
+
+  if (url.pathname === "/rates") {
+    return getRates(env, url.searchParams.get("checkin"), url.searchParams.get("checkout"));
+  }
+
+  return Response.json({ error: "Not found" }, { status: 404 });
+}
 
 // Calls LiteAPI. Returns { data } on success, or { error: Response } to send back as-is.
 async function callLiteApi(env, path, options = {}) {
