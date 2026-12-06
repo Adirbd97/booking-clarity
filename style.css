@@ -100,21 +100,6 @@ main.container {
   margin-bottom: 8px;
 }
 
-.search-row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.search input {
-  flex: 1;
-  min-width: 220px;
-  font: inherit;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
 .search button {
   font: inherit;
   font-weight: 700;
@@ -135,50 +120,6 @@ input:focus-visible,
 button:focus-visible {
   outline: 3px solid #ffb800;
   outline-offset: 2px;
-}
-
-/* ---------- Results ---------- */
-.time-left {
-  margin: 8px 0 12px;
-  color: var(--muted);
-}
-
-.time-left strong {
-  color: var(--text);
-}
-
-.room-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.room {
-  margin-bottom: 0; /* the grid gap already spaces the room cards */
-}
-
-.room h2 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.room-price {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.fee-label {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.fee {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 8px;
 }
 
 .badge {
@@ -205,10 +146,6 @@ button:focus-visible {
   background-color: var(--red-bg);
 }
 
-.explanation {
-  font-size: 0.95rem;
-}
-
 .message {
   color: var(--red);
   font-weight: 700;
@@ -222,43 +159,46 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* ---------- Phones: one card per row ---------- */
-@media (max-width: 600px) {
-  .room-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .site-header h1 {
-    font-size: 1.4rem;
-  }
-}
-
 /* ---------- Section titles ---------- */
 .section-title {
   margin: 4px 0 4px;
   font-size: 1.3rem;
 }
 
-.calculator-intro {
-  margin-top: 32px;
-}
-
-/* ---------- Live search form ---------- */
-.date-fields {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+/* ---------- Search form ---------- */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: end;
   gap: 12px;
   margin: 12px 0 8px;
 }
 
-.date-fields > div {
-  flex: 1;
-  min-width: 160px;
+.search .field label {
+  margin-bottom: 4px;
 }
 
-.date-fields input {
+.search select,
+.fields input,
+.cancel-box input {
   width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--card);
+  color: var(--text);
+}
+
+.cancel-box input {
+  max-width: 320px;
+  margin-bottom: 4px;
+}
+
+select:focus-visible {
+  outline: 3px solid #ffb800;
+  outline-offset: 2px;
 }
 
 /* ---------- Live results ---------- */
@@ -340,7 +280,33 @@ button:focus-visible {
   color: var(--text);
 }
 
+.fee-line {
+  font-size: 0.9rem;
+  margin: 2px 0 10px;
+}
+
+.fee-line .badge {
+  margin: 0 0 0 4px;
+}
+
+.offer-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.badge-unknown,
 .badge-neutral {
   color: var(--muted);
   background-color: var(--bg);
+}
+
+.site-footer a {
+  color: var(--blue);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: 1.4rem;
+  }
 }

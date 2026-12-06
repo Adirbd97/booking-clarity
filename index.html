@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking Clarity</title>
+  <meta name="description" content="Compare flexible and non-refundable hotel rates, and see what cancelling would cost at any moment.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,54 +16,55 @@
   </header>
 
   <main class="container">
-    <!-- Part 1: live hotel comparison (data from our Worker / LiteAPI sandbox) -->
-    <section class="card search live-search" aria-labelledby="live-title">
-      <p class="eyebrow">Live hotel rates · Cebu City</p>
-      <h2 id="live-title" class="section-title">Is flexible worth it?</h2>
-      <p class="note">Compare the cheapest free-cancellation rate with the cheapest non-refundable rate, for the same board type.</p>
-      <div class="date-fields">
-        <div>
-          <label for="live-checkin">Check-in</label>
-          <input type="date" id="live-checkin" value="2027-01-26">
+    <form class="card search live-search" id="search-form" aria-labelledby="search-title">
+      <p class="eyebrow">Live hotel rates</p>
+      <h2 id="search-title" class="section-title">Is flexible worth it?</h2>
+      <p class="note">For each hotel, compare the cheapest free-cancellation rate with the cheapest
+        non-refundable rate, for the same board type (for example, room only vs room only).</p>
+
+      <div class="fields">
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country"></select>
         </div>
-        <div>
-          <label for="live-checkout">Check-out</label>
-          <input type="date" id="live-checkout" value="2027-01-28">
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" value="Cebu City" maxlength="60" autocomplete="off" required>
         </div>
-        <button id="live-compare">Compare hotels</button>
+        <div class="field">
+          <label for="checkin">Check-in</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div class="field">
+          <label for="checkout">Check-out</label>
+          <input type="date" id="checkout" required>
+        </div>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency"></select>
+        </div>
+        <button type="submit" id="compare">Compare hotels</button>
       </div>
-      <p class="note">2 adults, 1 room. Prices in Philippine pesos (PHP).</p>
-    </section>
+      <p class="note">2 adults, 1 room. Up to 6 hotels per search.</p>
+    </form>
 
-    <div id="live-results" aria-live="polite"></div>
-
-    <!-- Part 2: cancellation fee calculator with fictional example rooms -->
-    <section class="card stay-info calculator-intro" aria-label="Example stay">
-      <p class="eyebrow">Fee calculator · example rooms</p>
-      <h2 class="section-title">How much would cancelling cost?</h2>
-      <p class="stay-main">Cebu, Philippines · 2 nights</p>
-      <p>Check-in <strong>Monday 15 March 2027, 2:00 PM</strong></p>
-      <p class="note">All times are Cebu time (UTC+8). These two rooms are fictional examples.</p>
-    </section>
-
-    <section class="card search">
-      <label for="cancel-at">When would you cancel?</label>
-      <div class="search-row">
-        <input type="datetime-local" id="cancel-at" value="2027-03-10T10:00">
-        <button id="check">Show fees</button>
-      </div>
+    <section class="card search cancel-box" id="cancel-box" hidden aria-labelledby="cancel-title">
+      <h2 id="cancel-title" class="section-title">What if I cancel?</h2>
+      <label for="cancel-at">Cancel on (your local time)</label>
+      <input type="datetime-local" id="cancel-at">
+      <p class="note">Every free-cancellation offer below shows the fee for this moment.</p>
     </section>
 
     <div id="results" aria-live="polite"></div>
   </main>
 
   <footer class="container site-footer">
-    <p>Live rates: LiteAPI sandbox (test environment). They are not bookable prices and can change at any time.
-       Calculator rooms and policies are fictional.</p>
+    <p>Live rates come from the LiteAPI sandbox (a test environment). They are not bookable prices and can change at any time.
+       Always check the final cancellation policy with your booking provider.
+       <a href="https://github.com/Adirbd97/booking-clarity">Source code and research</a></p>
   </footer>
 
   <script src="fees.js"></script>
   <script src="app.js"></script>
-  <script src="live.js"></script>
 </body>
 </html>

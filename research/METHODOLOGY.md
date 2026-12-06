@@ -24,6 +24,9 @@ Status: **in progress.** First API snapshot collected and partially validated (s
 
 ## Scope
 
+> The research sample below is fixed to Cebu so results are comparable.
+> The website itself (version 2.0) can search any city; see the README.
+
 - **City:** Cebu City and Mactan, Philippines (first round).
 - **Sample:** 10 hotels: 3 budget, 4 mid-range, 3 upscale.
 - **Search settings (identical for every hotel):**
@@ -37,6 +40,8 @@ Status: **in progress.** First API snapshot collected and partially validated (s
 ## Sources
 
 - API: LiteAPI sandbox, accessed with a personal sandbox key (never published).
+  LiteAPI support confirmed in writing (December 2026) that using the sandbox
+  for this non-commercial learning project is acceptable.
 - Manual validation: the hotel's own official website where it shows the room;
   otherwise a public booking page, recorded as `platform` or `third_party`.
 - Before labelling a source as `hotel_site`, confirm the domain belongs to the hotel

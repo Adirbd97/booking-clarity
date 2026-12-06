@@ -2,17 +2,14 @@
 // The LiteAPI key is stored as a secret (env.LITEAPI_KEY) and never sent to the browser.
 
 import { summarizeRates } from "./summarize.js";
-import { validateStayDates } from "./validate.js";
+import { validateStayDates, validateDestination } from "./validate.js";
 
 const LITEAPI_BASE = "https://api.liteapi.travel/v3.0";
 
-// Fixed search settings, the same ones documented in research/METHODOLOGY.md.
+// Fixed search settings, documented in research/METHODOLOGY.md.
 const SEARCH = {
-  countryCode: "PH",
-  cityName: "Cebu City",
-  hotelLimit: 5,
+  hotelLimit: 6,          // hotels compared per search (keeps LiteAPI usage small)
   adults: 2,
-  currency: "PHP",
   guestNationality: "US"
 };
 
@@ -28,6 +25,7 @@ export default {
 
 async function handleRequest(request, env) {
   const url = new URL(request.url);
+  const params = url.searchParams;
 
   if (url.pathname === "/") {
     return Response.json({
@@ -36,12 +34,14 @@ async function handleRequest(request, env) {
     });
   }
 
-  if (url.pathname === "/hotels") {
-    return getHotels(env);
-  }
-
   if (url.pathname === "/rates") {
-    return getRates(env, url.searchParams.get("checkin"), url.searchParams.get("checkout"));
+    return getRates(env, {
+      countryCode: params.get("countryCode"),
+      cityName: params.get("cityName"),
+      currency: params.get("currency"),
+      checkin: params.get("checkin"),
+      checkout: params.get("checkout")
+    });
   }
 
   return Response.json({ error: "Not found" }, { status: 404 });
@@ -73,60 +73,60 @@ async function callLiteApi(env, path, options = {}) {
   return { data: await response.json() };
 }
 
-// The hotels we compare: the first few hotels LiteAPI lists for Cebu City.
-async function fetchHotelList(env) {
-  const query = "?countryCode=" + SEARCH.countryCode +
-                "&cityName=" + encodeURIComponent(SEARCH.cityName) +
+// The hotels we compare: the first few hotels LiteAPI lists for the city.
+async function fetchHotelList(env, countryCode, cityName) {
+  const query = "?countryCode=" + countryCode +
+                "&cityName=" + encodeURIComponent(cityName) +
                 "&limit=" + SEARCH.hotelLimit;
   const result = await callLiteApi(env, "/data/hotels" + query);
   if (result.error) return result;
 
-  const hotels = result.data.data.map(hotel => ({ id: hotel.id, name: hotel.name, stars: hotel.stars }));
+  const hotels = (result.data.data ?? []).map(hotel => ({ id: hotel.id, name: hotel.name, stars: hotel.stars }));
   return { hotels };
 }
 
-async function getHotels(env) {
-  const result = await fetchHotelList(env);
-  if (result.error) return result.error;
-  return Response.json({ source: "LiteAPI sandbox", hotels: result.hotels });
-}
-
-// GET /rates?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD
-// One summary per hotel: cheapest refundable vs cheapest non-refundable offer.
-async function getRates(env, checkin, checkout) {
-  const dateError = validateStayDates(checkin, checkout);
-  if (dateError) {
-    return Response.json({ error: dateError }, { status: 400 });
+// GET /rates?countryCode=PH&cityName=Cebu%20City&currency=PHP&checkin=YYYY-MM-DD&checkout=YYYY-MM-DD
+// One summary per hotel: cheapest refundable vs cheapest non-refundable offer, per board type.
+async function getRates(env, search) {
+  const cityName = (search.cityName ?? "").trim();
+  const inputError = validateDestination(search.countryCode, cityName, search.currency) ||
+                     validateStayDates(search.checkin, search.checkout);
+  if (inputError) {
+    return Response.json({ error: inputError }, { status: 400 });
   }
 
-  const list = await fetchHotelList(env);
+  const result = {
+    source: "LiteAPI sandbox (test environment, not bookable prices)",
+    countryCode: search.countryCode,
+    cityName,
+    checkin: search.checkin,
+    checkout: search.checkout,
+    adults: SEARCH.adults,
+    currency: search.currency,
+    hotels: []
+  };
+
+  const list = await fetchHotelList(env, search.countryCode, cityName);
   if (list.error) return list.error;
+  if (list.hotels.length === 0) return Response.json(result); // unknown city: no hotels, not an error
 
   const rates = await callLiteApi(env, "/hotels/rates", {
     method: "POST",
     body: JSON.stringify({
       hotelIds: list.hotels.map(hotel => hotel.id),
-      checkin,
-      checkout,
+      checkin: search.checkin,
+      checkout: search.checkout,
       occupancies: [{ adults: SEARCH.adults }],
-      currency: SEARCH.currency,
+      currency: search.currency,
       guestNationality: SEARCH.guestNationality
     })
   });
   if (rates.error) return rates.error;
 
   // Add each hotel's name and stars to its summary.
-  const hotels = summarizeRates(rates.data).map(summary => {
+  result.hotels = summarizeRates(rates.data).map(summary => {
     const info = list.hotels.find(hotel => hotel.id === summary.hotelId) ?? {};
     return { name: info.name, stars: info.stars, ...summary };
   });
-
-  return Response.json({
-    source: "LiteAPI sandbox (test environment, not bookable prices)",
-    checkin,
-    checkout,
-    adults: SEARCH.adults,
-    currency: SEARCH.currency,
-    hotels
-  });
+  return Response.json(result);
 }
