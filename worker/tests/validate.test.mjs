@@ -1,7 +1,7 @@
 // Tests for worker/src/validate.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateStayDates } from "../src/validate.js";
+import { validateStayDates, validateDestination } from "../src/validate.js";
 
 test("valid 2-night stay has no error", () => {
   assert.equal(validateStayDates("2027-01-26", "2027-01-28"), null);
@@ -24,4 +24,35 @@ test("checkout before checkin is rejected", () => {
 test("exactly 30 nights is allowed, 31 is rejected", () => {
   assert.equal(validateStayDates("2027-01-01", "2027-01-31"), null);
   assert.match(validateStayDates("2027-01-01", "2027-02-01"), /at most 30 nights/);
+});
+
+// ---------- Destination ----------
+
+test("valid destination has no error", () => {
+  assert.equal(validateDestination("PH", "Cebu City", "PHP"), null);
+});
+test("city names in other languages and with punctuation are allowed", () => {
+  assert.equal(validateDestination("JP", "Tōkyō", "JPY"), null);
+  assert.equal(validateDestination("US", "St. John's", "USD"), null);
+  assert.equal(validateDestination("IL", "תל אביב", "ILS"), null);
+});
+test("country code must be two capital letters", () => {
+  assert.match(validateDestination("Philippines", "Cebu City", "PHP"), /two-letter country code/);
+  assert.match(validateDestination("ph", "Cebu City", "PHP"), /two-letter country code/);
+  assert.match(validateDestination(undefined, "Cebu City", "PHP"), /two-letter country code/);
+});
+test("empty or whitespace-only city is rejected", () => {
+  assert.match(validateDestination("PH", "   ", "PHP"), /provide a city name/);
+  assert.match(validateDestination("PH", null, "PHP"), /provide a city name/);
+});
+test("city with code-like characters is rejected", () => {
+  assert.match(validateDestination("PH", "<script>", "PHP"), /cityName can contain only/);
+  assert.match(validateDestination("PH", "Cebu&limit=500", "PHP"), /cityName can contain only/);
+});
+test("city longer than 60 characters is rejected", () => {
+  assert.match(validateDestination("PH", "a".repeat(61), "PHP"), /max 60 characters/);
+});
+test("unsupported currency is rejected", () => {
+  assert.match(validateDestination("PH", "Cebu City", "BTC"), /currency must be one of/);
+  assert.match(validateDestination("PH", "Cebu City", undefined), /currency must be one of/);
 });

@@ -1,7 +1,13 @@
-// Checks the dates a visitor asks for before we call LiteAPI.
-// Returns an error message (string), or null when the dates are valid.
+// Checks what a visitor asks for before we call LiteAPI.
+// Each function returns an error message (string), or null when the input is valid.
 
 const MAX_NIGHTS = 30;
+
+// Currencies the website offers. LiteAPI accepts standard ISO 4217 codes.
+export const CURRENCIES = [
+  "USD", "EUR", "GBP", "ILS", "PHP", "THB", "JPY", "SGD", "MYR", "IDR",
+  "VND", "KRW", "CNY", "HKD", "TWD", "INR", "AUD", "AED"
+];
 
 // True only for a real calendar date written as YYYY-MM-DD (rejects "2027-02-30").
 function isRealDate(text) {
@@ -18,5 +24,22 @@ export function validateStayDates(checkin, checkout) {
   const nights = (Date.parse(checkout) - Date.parse(checkin)) / (24 * 60 * 60 * 1000);
   if (nights < 1) return "checkout must be at least one day after checkin";
   if (nights > MAX_NIGHTS) return "A stay can be at most " + MAX_NIGHTS + " nights";
+  return null;
+}
+
+// Where to search: a two-letter country code (e.g. "PH"), a city name and a currency.
+export function validateDestination(countryCode, cityName, currency) {
+  if (!countryCode || !/^[A-Z]{2}$/.test(countryCode)) {
+    return "countryCode must be a two-letter country code, e.g. PH";
+  }
+  const city = (cityName ?? "").trim();
+  if (city.length === 0) return "Please provide a city name";
+  // Letters from any language, spaces, dots, apostrophes and hyphens. Max 60 characters.
+  if (!/^[\p{L}\p{M} .'-]{1,60}$/u.test(city)) {
+    return "cityName can contain only letters, spaces, dots, apostrophes and hyphens (max 60 characters)";
+  }
+  if (!CURRENCIES.includes(currency)) {
+    return "currency must be one of: " + CURRENCIES.join(", ");
+  }
   return null;
 }

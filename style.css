@@ -100,21 +100,6 @@ main.container {
   margin-bottom: 8px;
 }
 
-.search-row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.search input {
-  flex: 1;
-  min-width: 220px;
-  font: inherit;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
 .search button {
   font: inherit;
   font-weight: 700;
@@ -135,50 +120,6 @@ input:focus-visible,
 button:focus-visible {
   outline: 3px solid #ffb800;
   outline-offset: 2px;
-}
-
-/* ---------- Results ---------- */
-.time-left {
-  margin: 8px 0 12px;
-  color: var(--muted);
-}
-
-.time-left strong {
-  color: var(--text);
-}
-
-.room-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.room {
-  margin-bottom: 0; /* the grid gap already spaces the room cards */
-}
-
-.room h2 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.room-price {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.fee-label {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.fee {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 8px;
 }
 
 .badge {
@@ -205,10 +146,6 @@ button:focus-visible {
   background-color: var(--red-bg);
 }
 
-.explanation {
-  font-size: 0.95rem;
-}
-
 .message {
   color: var(--red);
   font-weight: 700;
@@ -222,12 +159,153 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* ---------- Phones: one card per row ---------- */
-@media (max-width: 600px) {
-  .room-grid {
-    grid-template-columns: 1fr;
-  }
+/* ---------- Section titles ---------- */
+.section-title {
+  margin: 4px 0 4px;
+  font-size: 1.3rem;
+}
 
+/* ---------- Search form ---------- */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: end;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.search .field label {
+  margin-bottom: 4px;
+}
+
+.search select,
+.fields input,
+.cancel-box input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--card);
+  color: var(--text);
+}
+
+.cancel-box input {
+  max-width: 320px;
+  margin-bottom: 4px;
+}
+
+select:focus-visible {
+  outline: 3px solid #ffb800;
+  outline-offset: 2px;
+}
+
+/* ---------- Live results ---------- */
+.warning {
+  background-color: var(--orange-bg);
+  color: var(--text);
+  border-left: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.loading {
+  color: var(--muted);
+}
+
+.hotel-list {
+  display: grid;
+  gap: 16px;
+}
+
+.hotel {
+  margin-bottom: 0; /* the grid gap already spaces the hotel cards */
+}
+
+.hotel h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.stars {
+  color: #e8a300;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.board {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.board-head h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.board-head .badge {
+  margin-bottom: 0;
+}
+
+.offer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offer strong {
+  font-size: 1.1rem;
+}
+
+.offer-detail {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.offer-detail strong {
+  color: var(--text);
+}
+
+.fee-line {
+  font-size: 0.9rem;
+  margin: 2px 0 10px;
+}
+
+.fee-line .badge {
+  margin: 0 0 0 4px;
+}
+
+.offer-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.badge-unknown,
+.badge-neutral {
+  color: var(--muted);
+  background-color: var(--bg);
+}
+
+.site-footer a {
+  color: var(--blue);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
   .site-header h1 {
     font-size: 1.4rem;
   }
