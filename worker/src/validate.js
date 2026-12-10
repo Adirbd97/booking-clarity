@@ -27,15 +27,25 @@ export function validateStayDates(checkin, checkout) {
   return null;
 }
 
-// Where to search: a two-letter country code (e.g. "PH"), a city name and a currency.
-export function validateDestination(countryCode, cityName, currency) {
+// Letters from any language, spaces, dots, apostrophes and hyphens. Max 60 characters.
+export function isValidCityName(name) {
+  return typeof name === "string" && /^[\p{L}\p{M} .'-]{1,60}$/u.test(name);
+}
+
+export function validateCountryCode(countryCode) {
   if (!countryCode || !/^[A-Z]{2}$/.test(countryCode)) {
     return "countryCode must be a two-letter country code, e.g. PH";
   }
+  return null;
+}
+
+// Where to search: a two-letter country code (e.g. "PH"), a city name and a currency.
+export function validateDestination(countryCode, cityName, currency) {
+  const countryError = validateCountryCode(countryCode);
+  if (countryError) return countryError;
   const city = (cityName ?? "").trim();
   if (city.length === 0) return "Please provide a city name";
-  // Letters from any language, spaces, dots, apostrophes and hyphens. Max 60 characters.
-  if (!/^[\p{L}\p{M} .'-]{1,60}$/u.test(city)) {
+  if (!isValidCityName(city)) {
     return "cityName can contain only letters, spaces, dots, apostrophes and hyphens (max 60 characters)";
   }
   if (!CURRENCIES.includes(currency)) {

@@ -1,4 +1,4 @@
-# Research Methodology (Version 1.3)
+# Research Methodology (Version 3.0)
 
 Status: **in progress.** First API snapshot collected and partially validated (see `VALIDATION.md`).
 
@@ -90,6 +90,20 @@ Status: **in progress.** First API snapshot collected and partially validated (s
 | `deadline_time_zone_stated` | yes / no |
 | `status` | verified / interpreted / unknown |
 | `notes` | Anything unclear or unusual |
+
+## City comparison (version 3)
+
+A second, automated study compares the price of flexibility between cities.
+Details and results: `research/analysis/REPORT.md`.
+
+- **Cities:** `research/analysis/cities.json` (10 Asian cities, plus Tel Aviv and London for reference).
+- **Same search everywhere:** check-in 6 weeks after collection, 2 nights, 2 adults, USD.
+- **Collection:** `collect.mjs` calls the public Worker for one city at a time and saves a dated snapshot
+  in `research/analysis/data/`. It can also run on GitHub (Actions → Collect analysis data).
+- **Analysis:** `analyze.mjs` builds `results.csv`, `summary.json`, the chart and `REPORT.md`.
+  Every number in the report comes from the script, not from hand editing. The script has its own tests.
+- **Free-cancellation deadline:** measured in hours before check-in, assuming check-in at 14:00 hotel time.
+  The hotel time zone comes from the country (`timezones.js`); countries with several time zones are left out of this measure.
 
 ## Known limitations
 

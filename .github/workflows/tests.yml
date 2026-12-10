@@ -28,3 +28,25 @@ jobs:
 
       - name: Run tests
         run: node --test
+
+  # Opens the real page in Chromium and uses it like a visitor (e2e/site.e2e.mjs).
+  # The Worker is faked inside the test, so this needs no API key and no network.
+  browser:
+    name: Browser tests (Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: node --test "e2e/*.e2e.mjs"

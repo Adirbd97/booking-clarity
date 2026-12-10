@@ -1,0 +1,163 @@
+{
+  "source": "LiteAPI sandbox (test environment, not bookable prices)",
+  "checkin": "2027-01-26",
+  "checkout": "2027-01-28",
+  "adults": 2,
+  "currency": "PHP",
+  "hotels": [
+    {
+      "name": "Radisson Blu Cebu",
+      "stars": 5,
+      "hotelId": "lp58791",
+      "offerCount": 100,
+      "comparisons": [
+        {
+          "board": "Room Only",
+          "offerCount": 60,
+          "cheapestRefundable": {
+            "room": "Superior Room",
+            "board": "Room Only",
+            "price": 10935.47,
+            "currency": "PHP",
+            "refundable": true,
+            "freeCancellationUntil": "2027-01-22T00:00:00Z",
+            "fees": [
+              {
+                "from": "2027-01-22T00:00:00Z",
+                "amount": 5467.73,
+                "currency": "PHP"
+              },
+              {
+                "from": "2027-01-25T01:59:00Z",
+                "amount": 10935.47,
+                "currency": "PHP"
+              }
+            ]
+          },
+          "cheapestNonRefundable": null,
+          "flexibilityCost": null
+        },
+        {
+          "board": "Breakfast Included",
+          "offerCount": 40,
+          "cheapestRefundable": {
+            "room": "Superior Room",
+            "board": "Breakfast Included",
+            "price": 13248.5,
+            "currency": "PHP",
+            "refundable": true,
+            "freeCancellationUntil": "2027-01-22T02:00:00Z",
+            "fees": [
+              {
+                "from": "2027-01-22T02:00:00Z",
+                "amount": 6624.25,
+                "currency": "PHP"
+              },
+              {
+                "from": "2027-01-25T01:59:00Z",
+                "amount": 13248.5,
+                "currency": "PHP"
+              }
+            ]
+          },
+          "cheapestNonRefundable": {
+            "room": "Superior Room",
+            "board": "Breakfast Included",
+            "price": 12269.56,
+            "currency": "PHP",
+            "refundable": false,
+            "freeCancellationUntil": null,
+            "fees": []
+          },
+          "flexibilityCost": 978.94
+        }
+      ]
+    },
+    {
+      "name": "Waterfront Cebu City Hotel & Casino",
+      "stars": 4,
+      "hotelId": "lp2eace",
+      "offerCount": 100,
+      "comparisons": [
+        {
+          "board": "Room Only",
+          "offerCount": 60,
+          "cheapestRefundable": {
+            "room": "Standard Room",
+            "board": "Room Only",
+            "price": 8011.2,
+            "currency": "PHP",
+            "refundable": true,
+            "freeCancellationUntil": "2027-01-22T01:59:00Z",
+            "fees": [
+              {
+                "from": "2027-01-22T01:59:00Z",
+                "amount": 4005.6,
+                "currency": "PHP"
+              },
+              {
+                "from": "2027-01-25T01:59:00Z",
+                "amount": 8011.2,
+                "currency": "PHP"
+              }
+            ]
+          },
+          "cheapestNonRefundable": {
+            "room": "Standard Room",
+            "board": "Room Only",
+            "price": 8038.7,
+            "currency": "PHP",
+            "refundable": false,
+            "freeCancellationUntil": null,
+            "fees": []
+          },
+          "flexibilityCost": -27.5
+        }
+      ]
+    },
+    {
+      "name": "Citadines Cebu City",
+      "stars": 4,
+      "hotelId": "lp275c2e",
+      "offerCount": 72,
+      "comparisons": [
+        {
+          "board": "Room Only",
+          "offerCount": 50,
+          "cheapestRefundable": {
+            "room": "Studio Executive Twin",
+            "board": "Room Only",
+            "price": 10710.18,
+            "currency": "PHP",
+            "refundable": true,
+            "freeCancellationUntil": "2027-01-24T02:00:00Z",
+            "fees": [
+              {
+                "from": "2027-01-24T02:00:00Z",
+                "amount": 5355.09,
+                "currency": "PHP"
+              },
+              {
+                "from": "2027-01-25T01:59:00Z",
+                "amount": 10710.18,
+                "currency": "PHP"
+              }
+            ]
+          },
+          "cheapestNonRefundable": {
+            "room": "Studio Executive Twin",
+            "board": "Room Only",
+            "price": 8569.06,
+            "currency": "PHP",
+            "refundable": false,
+            "freeCancellationUntil": null,
+            "fees": []
+          },
+          "flexibilityCost": 2141.12
+        }
+      ]
+    }
+  ],
+  "countryCode": "PH",
+  "cityName": "Cebu City"
+}

@@ -1,0 +1,37 @@
+# Collects a new data snapshot and rebuilds the city comparison report
+# (research/analysis/REPORT.md). Runs only when started by hand:
+# GitHub -> Actions -> "Collect analysis data" -> Run workflow.
+# It uses the public Booking Clarity Worker, so no API key is stored here.
+name: Collect analysis data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # to save the new snapshot and report in the repository
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Collect rates for every city
+        run: node research/analysis/collect.mjs
+
+      - name: Build the report
+        run: node research/analysis/analyze.mjs
+
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/analysis
+          git diff --cached --quiet || git commit -m "Update city analysis data ($(date -u +%F))"
+          git push
