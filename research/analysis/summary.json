@@ -1,0 +1,134 @@
+[
+  {
+    "countryCode": "PH",
+    "cityName": "Cebu City",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 13,
+    "pairs": 11,
+    "medianDifferencePct": 3.2,
+    "flexibleCheaperShare": 0.36,
+    "medianLeadHours": 78
+  },
+  {
+    "countryCode": "PH",
+    "cityName": "Manila",
+    "status": "ok",
+    "hotels": 5,
+    "boards": 12,
+    "pairs": 8,
+    "medianDifferencePct": -6.9,
+    "flexibleCheaperShare": 0.75,
+    "medianLeadHours": 85
+  },
+  {
+    "countryCode": "TH",
+    "cityName": "Bangkok",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 12,
+    "pairs": 12,
+    "medianDifferencePct": 0.5,
+    "flexibleCheaperShare": 0.42,
+    "medianLeadHours": 85
+  },
+  {
+    "countryCode": "TH",
+    "cityName": "Phuket",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 11,
+    "pairs": 10,
+    "medianDifferencePct": 11.3,
+    "flexibleCheaperShare": 0.2,
+    "medianLeadHours": 51.5
+  },
+  {
+    "countryCode": "VN",
+    "cityName": "Ho Chi Minh City",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 11,
+    "pairs": 11,
+    "medianDifferencePct": 5,
+    "flexibleCheaperShare": 0.18,
+    "medianLeadHours": 93
+  },
+  {
+    "countryCode": "MY",
+    "cityName": "Kuala Lumpur",
+    "status": "ok",
+    "hotels": 5,
+    "boards": 10,
+    "pairs": 8,
+    "medianDifferencePct": 0.2,
+    "flexibleCheaperShare": 0.5,
+    "medianLeadHours": 42.5
+  },
+  {
+    "countryCode": "SG",
+    "cityName": "Singapore",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 12,
+    "pairs": 10,
+    "medianDifferencePct": -1.3,
+    "flexibleCheaperShare": 0.6,
+    "medianLeadHours": 61
+  },
+  {
+    "countryCode": "JP",
+    "cityName": "Tokyo",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 12,
+    "pairs": 7,
+    "medianDifferencePct": -6,
+    "flexibleCheaperShare": 0.57,
+    "medianLeadHours": 100
+  },
+  {
+    "countryCode": "KR",
+    "cityName": "Seoul",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 12,
+    "pairs": 3,
+    "medianDifferencePct": 17.6,
+    "flexibleCheaperShare": 0.33,
+    "medianLeadHours": 25
+  },
+  {
+    "countryCode": "HK",
+    "cityName": "Hong Kong",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 12,
+    "pairs": 8,
+    "medianDifferencePct": 9.4,
+    "flexibleCheaperShare": 0.38,
+    "medianLeadHours": 68
+  },
+  {
+    "countryCode": "IL",
+    "cityName": "Tel Aviv",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 13,
+    "pairs": 2,
+    "medianDifferencePct": -18.1,
+    "flexibleCheaperShare": 1,
+    "medianLeadHours": 199
+  },
+  {
+    "countryCode": "GB",
+    "cityName": "London",
+    "status": "ok",
+    "hotels": 6,
+    "boards": 12,
+    "pairs": 10,
+    "medianDifferencePct": 11.1,
+    "flexibleCheaperShare": 0.1,
+    "medianLeadHours": 52
+  }
+]

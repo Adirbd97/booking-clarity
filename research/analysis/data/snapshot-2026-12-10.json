@@ -1,0 +1,4710 @@
+{
+  "collectedAt": "2026-12-10T15:55:41.788Z",
+  "source": "https://booking-clarity-api.adirbd97.workers.dev (LiteAPI sandbox)",
+  "checkin": "2027-01-21",
+  "checkout": "2027-01-23",
+  "currency": "USD",
+  "cities": [
+    {
+      "countryCode": "PH",
+      "cityName": "Cebu City",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Quest Hotel & Conference Center Cebu",
+          "stars": 3,
+          "hotelId": "lp60d38",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 71,
+              "cheapestRefundable": {
+                "room": "Deluxe",
+                "board": "Room Only",
+                "price": 103.16,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 51.58,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 51.58,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Double Room - Leisure Stay",
+                "board": "Room Only",
+                "price": 118.49,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -15.33
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 29,
+              "cheapestRefundable": {
+                "room": "Deluxe",
+                "board": "Breakfast Included",
+                "price": 153.47,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 76.73,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 76.73,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Single Room",
+                "board": "Breakfast Included",
+                "price": 178.82,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -25.35
+            }
+          ]
+        },
+        {
+          "name": "Radisson Blu Cebu",
+          "stars": 5,
+          "hotelId": "lp58791",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 47,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Room Only",
+                "price": 171.52,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 83,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 171.52,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 43,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Breakfast Included",
+                "price": 202.66,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 98.57,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 202.66,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Room",
+                "board": "Breakfast Included",
+                "price": 210.91,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -8.25
+            },
+            {
+              "board": "Half Board",
+              "offerCount": 10,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Half Board",
+                "price": 294.07,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 143.94,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 294.06,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Seda Central Bloc Cebu City",
+          "stars": 4,
+          "hotelId": "lp6556751a",
+          "offerCount": 52,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 17,
+              "cheapestRefundable": {
+                "room": "1 King Bed, Standard Room",
+                "board": "Room Only",
+                "price": 207.88,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 99.77,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 207.88,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "2 Single Beds, Standard Room",
+                "board": "Room Only",
+                "price": 201.35,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 6.53
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 35,
+              "cheapestRefundable": {
+                "room": "1 King Bed, Standard Room",
+                "board": "Breakfast Included",
+                "price": 276.08,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 133.62,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "2 Single Beds, Standard Room Summer Holiday Offer",
+                "board": "Breakfast Included",
+                "price": 206.62,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 69.46
+            }
+          ]
+        },
+        {
+          "name": "Waterfront Cebu City Hotel & Casino",
+          "stars": 4,
+          "hotelId": "lp2eace",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 87,
+              "cheapestRefundable": {
+                "room": "Standard Room",
+                "board": "Room Only",
+                "price": 126.12,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T01:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T01:59:00Z",
+                    "amount": 126.12,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room",
+                "board": "Room Only",
+                "price": 125.52,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 0.6
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 13,
+              "cheapestRefundable": {
+                "room": "Standard Room",
+                "board": "Breakfast Included",
+                "price": 140.97,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T01:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T01:59:00Z",
+                    "amount": 140.97,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room",
+                "board": "Breakfast Included",
+                "price": 141.62,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -0.65
+            }
+          ]
+        },
+        {
+          "name": "bai Hotel Cebu",
+          "stars": 4,
+          "hotelId": "lpb6184",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 64,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 131.25,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T11:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T11:00:00Z",
+                    "amount": 131.25,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 127.06,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 4.19
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 36,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 163.96,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 163.96,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 156.41,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 7.55
+            }
+          ]
+        },
+        {
+          "name": "Citadines Cebu City",
+          "stars": 4,
+          "hotelId": "lp275c2e",
+          "offerCount": 66,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 33,
+              "cheapestRefundable": {
+                "room": "Studio Executive Twin",
+                "board": "Room Only",
+                "price": 167.02,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T02:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T02:00:00Z",
+                    "amount": 167.02,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Studio Executive Twin",
+                "board": "Room Only",
+                "price": 133.62,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 33.4
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 33,
+              "cheapestRefundable": {
+                "room": "Studio Executive",
+                "board": "Breakfast Included",
+                "price": 190.88,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T02:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T02:00:00Z",
+                    "amount": 190.88,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Studio Executive Twin",
+                "board": "Breakfast Included",
+                "price": 157.47,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 33.41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "PH",
+      "cityName": "Manila",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Okada Manila",
+          "stars": 5,
+          "hotelId": "lp655d6a56",
+          "offerCount": 79,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 41,
+              "cheapestRefundable": {
+                "room": "Deluxe Room - King Bed",
+                "board": "Room Only",
+                "price": 493.99,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 231.06,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 231.06,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Room",
+                "board": "Room Only",
+                "price": 511.63,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -17.64
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 38,
+              "cheapestRefundable": {
+                "room": "Deluxe Room - King Bed",
+                "board": "Breakfast Included",
+                "price": 577.1,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 272.43,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 577.1,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room - King Bed",
+                "board": "Breakfast Included",
+                "price": 590.21,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -13.11
+            }
+          ]
+        },
+        {
+          "name": "Belmont Hotel Manila near NAIA Terminal 3 MNL",
+          "stars": 4,
+          "hotelId": "lp86b3b",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 59,
+              "cheapestRefundable": {
+                "room": "SUPERIOR TWIN",
+                "board": "Room Only",
+                "price": 145.66,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 68.78,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 145.66,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Twin With High Speed Wifi",
+                "board": "Room Only",
+                "price": 164.08,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -18.42
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 41,
+              "cheapestRefundable": {
+                "room": "SUPERIOR TWIN",
+                "board": "Breakfast Included",
+                "price": 171.55,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 81.73,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 171.55,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "TWIN STANDARD",
+                "board": "Breakfast Included",
+                "price": 191.48,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -19.93
+            }
+          ]
+        },
+        {
+          "name": "Conrad Manila",
+          "stars": 5,
+          "hotelId": "lp867bc",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 46,
+              "cheapestRefundable": {
+                "room": "Pool View King Deluxe Room",
+                "board": "Room Only",
+                "price": 654.78,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T09:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T09:59:00Z",
+                    "amount": 654.78,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 42,
+              "cheapestRefundable": {
+                "room": "Pool View King Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 724.08,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T09:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T09:59:00Z",
+                    "amount": 724.08,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast and Dinner Included",
+              "offerCount": 10,
+              "cheapestRefundable": {
+                "room": "BAY VIEW KING DELUXE ROOM,40 SQM/PARTIAL BAY VIEW/SEATING AREA/ESPRESSO,PILLOW MENU/HYDROTHERAPY RAIN SHOWER,",
+                "board": "Breakfast and Dinner Included",
+                "price": 839.39,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 839.39,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Half Board",
+              "offerCount": 2,
+              "cheapestRefundable": {
+                "room": "Deluxe King Room with Bay View",
+                "board": "Half Board",
+                "price": 871.54,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T01:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T01:59:00Z",
+                    "amount": 871.54,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Quest Plus Filinvest City Manila",
+          "stars": 5,
+          "hotelId": "lp663fa",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 38,
+              "cheapestRefundable": {
+                "room": "Deluxe Signature",
+                "board": "Room Only",
+                "price": 132.61,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2026-12-30T01:59:00Z",
+                "fees": [
+                  {
+                    "from": "2026-12-30T01:59:00Z",
+                    "amount": 132.61,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 156.91,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -24.3
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 62,
+              "cheapestRefundable": {
+                "room": "Deluxe Signature",
+                "board": "Breakfast Included",
+                "price": 188.42,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2026-12-30T01:59:00Z",
+                "fees": [
+                  {
+                    "from": "2026-12-30T01:59:00Z",
+                    "amount": 188.42,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 214.89,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -26.47
+            }
+          ]
+        },
+        {
+          "name": "Hilton Manila Newport World Resorts",
+          "stars": 5,
+          "hotelId": "lpbe2c3",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 69,
+              "cheapestRefundable": {
+                "room": "KING GUEST ROOM,40 SQM/55 INCH TV/SAFE/SOFA/WIFI/DESK/MINIBAR,SEP RAIN SHOWER-BATH/WALK IN CLOSET,",
+                "board": "Room Only",
+                "price": 340.4,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 340.4,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "KING GUEST ROOM,40 SQM/55 INCH TV/SAFE/SOFA/WIFI/DESK/MINIBAR,SEP RAIN SHOWER-BATH/WALK IN CLOSET,",
+                "board": "Room Only",
+                "price": 311.11,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 29.29
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 31,
+              "cheapestRefundable": {
+                "room": "King Room",
+                "board": "Breakfast Included",
+                "price": 434.24,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T09:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T09:59:00Z",
+                    "amount": 434.24,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "KING GUEST ROOM,40 SQM/55 INCH TV/SAFE/SOFA/WIFI/DESK/MINIBAR,SEP RAIN SHOWER-BATH/WALK IN CLOSET,",
+                "board": "Breakfast Included",
+                "price": 347.47,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 86.77
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "TH",
+      "cityName": "Bangkok",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Ascott Thonglor Bangkok",
+          "stars": 5,
+          "hotelId": "lp6557cd88",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 51,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 256.87,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-10T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-10T10:00:00Z",
+                    "amount": 256.87,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 254.91,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 1.96
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 49,
+              "cheapestRefundable": {
+                "room": "DELUXE ROOM",
+                "board": "Breakfast Included",
+                "price": 296.99,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-14T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-14T00:00:00Z",
+                    "amount": 296.99,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Room",
+                "board": "Breakfast Included",
+                "price": 309.81,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -12.82
+            }
+          ]
+        },
+        {
+          "name": "lebua at State Tower",
+          "stars": 5,
+          "hotelId": "lp35d80",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Breakfast Included",
+              "offerCount": 74,
+              "cheapestRefundable": {
+                "room": "LEBUA SUITE CITY VIEW",
+                "board": "Breakfast Included",
+                "price": 305.39,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 152.69,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T00:00:00Z",
+                    "amount": 305.39,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Lebua Suite City View",
+                "board": "Breakfast Included",
+                "price": 281.95,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 23.44
+            },
+            {
+              "board": "Room Only",
+              "offerCount": 26,
+              "cheapestRefundable": {
+                "room": "lebua Suite City View",
+                "board": "Room Only",
+                "price": 287.2,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T15:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T15:00:00Z",
+                    "amount": 287.2,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": " lebua Suite River View ",
+                "board": "Room Only",
+                "price": 299.33,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -12.13
+            }
+          ]
+        },
+        {
+          "name": "SKYVIEW Hotel Bangkok - Sukhumvit",
+          "stars": 5,
+          "hotelId": "lp96a62",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 81,
+              "cheapestRefundable": {
+                "room": "Premier King Room",
+                "board": "Room Only",
+                "price": 287.7,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T21:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T21:00:00Z",
+                    "amount": 287.7,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Premier King Room",
+                "board": "Room Only",
+                "price": 277.31,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 10.39
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 19,
+              "cheapestRefundable": {
+                "room": "DOUBLE PREMIER KING BED",
+                "board": "Breakfast Included",
+                "price": 329.13,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T21:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T21:00:00Z",
+                    "amount": 329.13,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Premier King",
+                "board": "Breakfast Included",
+                "price": 317,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 12.13
+            }
+          ]
+        },
+        {
+          "name": "Millennium Hilton Bangkok",
+          "stars": 5,
+          "hotelId": "lp3964e",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 62,
+              "cheapestRefundable": {
+                "room": "KING FAMILY ROOM,KING 40 SQM RIVERVIEW SOFA BED LCD TV,WORKING DESK LRG BATHROOM HSIA BC GYM,",
+                "board": "Room Only",
+                "price": 550.51,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 550.51,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Executive King Room River View",
+                "board": "Room Only",
+                "price": 714.17,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -163.66
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 38,
+              "cheapestRefundable": {
+                "room": "KING FAMILY ROOM,KING 40 SQM RIVERVIEW SOFA BED LCD TV,WORKING DESK LRG BATHROOM HSIA BC GYM,",
+                "board": "Breakfast Included",
+                "price": 594.95,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 594.95,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Executive King Room River View",
+                "board": "Breakfast Included",
+                "price": 771.9,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -176.95
+            }
+          ]
+        },
+        {
+          "name": "Amara Bangkok Hotel",
+          "stars": 5,
+          "hotelId": "lp7b7ae",
+          "offerCount": 62,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 21,
+              "cheapestRefundable": {
+                "room": "Executive Room",
+                "board": "Room Only",
+                "price": 268.48,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-15T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-15T00:00:00Z",
+                    "amount": 268.47,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Executive Room",
+                "board": "Room Only",
+                "price": 258.87,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 9.61
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 41,
+              "cheapestRefundable": {
+                "room": "Club Room with Lounge Access",
+                "board": "Breakfast Included",
+                "price": 283.2,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-15T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-15T00:00:00Z",
+                    "amount": 283.2,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Club Room with Lounge Access",
+                "board": "Breakfast Included",
+                "price": 282.5,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Shangri-La Bangkok",
+          "stars": 5,
+          "hotelId": "lp1c0bc",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Breakfast Included",
+              "offerCount": 23,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 482.96,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-16T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-16T00:00:00Z",
+                    "amount": 482.96,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Shangri-La Wing Horizon Club 1 King",
+                "board": "Breakfast Included",
+                "price": 791.35,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -308.39
+            },
+            {
+              "board": "Room Only",
+              "offerCount": 77,
+              "cheapestRefundable": {
+                "room": "Shangri-La Wing Deluxe 1 King",
+                "board": "Room Only",
+                "price": 638.41,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 319.2,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 638.41,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Shangri-La Wing Deluxe 1 King",
+                "board": "Room Only",
+                "price": 549.55,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 88.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "TH",
+      "cityName": "Phuket",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "ibis Styles Phuket City Hotel",
+          "stars": 3,
+          "hotelId": "lpa0e33",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 64,
+              "cheapestRefundable": {
+                "room": "Standard Room with Twin Beds",
+                "board": "Room Only",
+                "price": 139.91,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T08:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T08:59:00Z",
+                    "amount": 69.95,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room with Twin Beds",
+                "board": "Room Only",
+                "price": 125.93,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 13.98
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 36,
+              "cheapestRefundable": {
+                "room": "Standard Room with Twin Beds",
+                "board": "Breakfast Included",
+                "price": 170.6,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T08:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T08:59:00Z",
+                    "amount": 85.3,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room with Twin Beds",
+                "board": "Breakfast Included",
+                "price": 155.25,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 15.35
+            }
+          ]
+        },
+        {
+          "name": "Blu Monkey Hub and Hotel Phuket",
+          "stars": 4,
+          "hotelId": "lp84dda",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 53,
+              "cheapestRefundable": {
+                "room": "Chimpanzee Pod",
+                "board": "Room Only",
+                "price": 125.76,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T02:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T02:59:00Z",
+                    "amount": 125.76,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe twin Room",
+                "board": "Room Only",
+                "price": 69.93,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 55.83
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 47,
+              "cheapestRefundable": {
+                "room": "Chimpanzee Pod",
+                "board": "Breakfast Included",
+                "price": 138.32,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T02:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T02:59:00Z",
+                    "amount": 138.32,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe twin Room",
+                "board": "Breakfast Included",
+                "price": 74.58,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 63.74
+            }
+          ]
+        },
+        {
+          "name": "The Tint at Phuket town",
+          "stars": 3,
+          "hotelId": "lp6f194",
+          "offerCount": 26,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 26,
+              "cheapestRefundable": {
+                "room": "Standard Twin Room",
+                "board": "Room Only",
+                "price": 210.62,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T22:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T22:00:00Z",
+                    "amount": 210.62,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Tint Standard King Bed",
+                "board": "Room Only",
+                "price": 163.3,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 47.32
+            }
+          ]
+        },
+        {
+          "name": "Bhukitta Boutique Hotel",
+          "stars": 4,
+          "hotelId": "lp41ec6",
+          "offerCount": 30,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 20,
+              "cheapestRefundable": {
+                "room": "Deluxe Double Room",
+                "board": "Room Only",
+                "price": 98.78,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2026-12-30T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2026-12-30T00:00:00Z",
+                    "amount": 49.39,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 98.78,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Twin",
+                "board": "Room Only",
+                "price": 1701.01,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -1602.23
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 10,
+              "cheapestRefundable": {
+                "room": "Deluxe Twin",
+                "board": "Breakfast Included",
+                "price": 110.94,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2026-12-30T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2026-12-30T10:00:00Z",
+                    "amount": 110.94,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 110.94,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Sino House Phuket Hotel",
+          "stars": 3,
+          "hotelId": "lp3b948",
+          "offerCount": 49,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 10,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 98.73,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 98.73,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Double or Twin Room",
+                "board": "Room Only",
+                "price": 107.69,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -8.96
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 39,
+              "cheapestRefundable": {
+                "room": "Superior  Room",
+                "board": "Breakfast Included",
+                "price": 107.07,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 107.07,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior  Room",
+                "board": "Breakfast Included",
+                "price": 103.84,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 3.23
+            }
+          ]
+        },
+        {
+          "name": "Novotel Phuket City Phokeethra Hotel",
+          "stars": 5,
+          "hotelId": "lp97ae1",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 52,
+              "cheapestRefundable": {
+                "room": "DOUBLE DELUXE",
+                "board": "Room Only",
+                "price": 282.61,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T21:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T21:00:00Z",
+                    "amount": 282.61,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Bed Room With Balcony",
+                "board": "Room Only",
+                "price": 253.43,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 29.18
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 48,
+              "cheapestRefundable": {
+                "room": "DOUBLE DELUXE",
+                "board": "Breakfast Included",
+                "price": 322.2,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T21:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T21:00:00Z",
+                    "amount": 322.2,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Bed Room With Balcony",
+                "board": "Breakfast Included",
+                "price": 288.95,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 33.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "VN",
+      "cityName": "Ho Chi Minh City",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Lotte Hotel Saigon",
+          "stars": 5,
+          "hotelId": "lp34b24",
+          "offerCount": 52,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 12,
+              "cheapestRefundable": {
+                "room": "Deluxe Twin City View",
+                "board": "Room Only",
+                "price": 365.97,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 365.97,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 365.97,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Twin City View",
+                "board": "Room Only",
+                "price": 306.24,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 59.73
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 40,
+              "cheapestRefundable": {
+                "room": "Deluxe Twin City View",
+                "board": "Breakfast Included",
+                "price": 456.49,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 456.49,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 456.49,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Twin City View",
+                "board": "Breakfast Included",
+                "price": 386.68,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 69.81
+            }
+          ]
+        },
+        {
+          "name": "The Reverie Saigon - The Leading Hotels of the World",
+          "stars": 5,
+          "hotelId": "lp74a5e",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 40,
+              "cheapestRefundable": {
+                "room": "TWIN DELUXE CITY VIEW",
+                "board": "Room Only",
+                "price": 681.37,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T17:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T17:00:00Z",
+                    "amount": 681.37,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "TWIN DELUXE CITY VIEW",
+                "board": "Room Only",
+                "price": 545.12,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 136.25
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 60,
+              "cheapestRefundable": {
+                "room": "TWIN DELUXE CITY VIEW",
+                "board": "Breakfast Included",
+                "price": 807.29,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T17:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T17:00:00Z",
+                    "amount": 807.29,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "TWIN DELUXE CITY VIEW",
+                "board": "Breakfast Included",
+                "price": 671.02,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 136.27
+            }
+          ]
+        },
+        {
+          "name": "La Vela Saigon Hotel",
+          "stars": 5,
+          "hotelId": "lp65555753",
+          "offerCount": 84,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 37,
+              "cheapestRefundable": {
+                "room": "Deluxe King Room City View",
+                "board": "Room Only",
+                "price": 225.88,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-15T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-15T10:00:00Z",
+                    "amount": 225.88,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 225.88,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Room City View",
+                "board": "Room Only",
+                "price": 256.56,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -30.68
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 47,
+              "cheapestRefundable": {
+                "room": "Deluxe King Room City View",
+                "board": "Breakfast Included",
+                "price": 264.87,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-15T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-15T10:00:00Z",
+                    "amount": 264.87,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 264.87,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Room City View",
+                "board": "Breakfast Included",
+                "price": 252.59,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 12.28
+            }
+          ]
+        },
+        {
+          "name": "Mai House Saigon Hotel",
+          "stars": 5,
+          "hotelId": "lp1ec744",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 60,
+              "cheapestRefundable": {
+                "room": "Deluxe",
+                "board": "Room Only",
+                "price": 455.06,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T02:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T02:59:00Z",
+                    "amount": 455.06,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe",
+                "board": "Room Only",
+                "price": 439.35,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 15.71
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 40,
+              "cheapestRefundable": {
+                "room": "Deluxe",
+                "board": "Breakfast Included",
+                "price": 505.36,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T02:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T02:59:00Z",
+                    "amount": 505.36,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe",
+                "board": "Breakfast Included",
+                "price": 483.35,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 22.01
+            }
+          ]
+        },
+        {
+          "name": "Hotel Nikko Saigon",
+          "stars": 5,
+          "hotelId": "lp5f631",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Breakfast Included",
+              "offerCount": 89,
+              "cheapestRefundable": {
+                "room": "Deluxe Twin Room",
+                "board": "Breakfast Included",
+                "price": 321.62,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2026-12-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2026-12-19T10:00:00Z",
+                    "amount": 321.62,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King",
+                "board": "Breakfast Included",
+                "price": 306.19,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 15.43
+            },
+            {
+              "board": "Room Only",
+              "offerCount": 11,
+              "cheapestRefundable": {
+                "room": "1 Bedroom Suite with Kitchen",
+                "board": "Room Only",
+                "price": 521.29,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 521.29,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 521.29,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "1 Bedroom Apartment",
+                "board": "Room Only",
+                "price": 579.5,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -58.21
+            }
+          ]
+        },
+        {
+          "name": "La Siesta Premium Saigon",
+          "stars": 5,
+          "hotelId": "lp6558e38b",
+          "offerCount": 12,
+          "comparisons": [
+            {
+              "board": "Breakfast Included",
+              "offerCount": 12,
+              "cheapestRefundable": {
+                "room": "No Window - Superior Room",
+                "board": "Breakfast Included",
+                "price": 476.96,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-15T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-15T10:00:00Z",
+                    "amount": 238.48,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 476.96,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "No Window - Superior Room",
+                "board": "Breakfast Included",
+                "price": 427.77,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 49.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "MY",
+      "cityName": "Kuala Lumpur",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "EQ Kuala Lumpur",
+          "stars": 5,
+          "hotelId": "lp6556a9f4",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 52,
+              "cheapestRefundable": {
+                "room": "Deluxe King",
+                "board": "Room Only",
+                "price": 435.94,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 217.97,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 435.94,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room, 2 Double Beds",
+                "board": "Room Only",
+                "price": 385.33,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 50.61
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 48,
+              "cheapestRefundable": {
+                "room": "Deluxe King Room",
+                "board": "Breakfast Included",
+                "price": 473.24,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-15T15:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-15T15:00:00Z",
+                    "amount": 473.24,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe King Room",
+                "board": "Breakfast Included",
+                "price": 469.92,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 3.32
+            }
+          ]
+        },
+        {
+          "name": "Traders Hotel, Kuala Lumpur",
+          "stars": 5,
+          "hotelId": "lp3babb",
+          "offerCount": 91,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 64,
+              "cheapestRefundable": {
+                "room": "Deluxe Room 2 Twins",
+                "board": "Room Only",
+                "price": 264.56,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 132.28,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 264.56,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe  Room 1 King",
+                "board": "Room Only",
+                "price": 265.2,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -0.64
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 27,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 294.72,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-14T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-14T00:00:00Z",
+                    "amount": 147.36,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T00:00:00Z",
+                    "amount": 294.72,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Sunway Resort Hotel",
+          "stars": 5,
+          "hotelId": "lp23838",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 47,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 296.39,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 296.39,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 347.49,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -51.1
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 53,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 355.81,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 355.81,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 377.76,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -21.95
+            }
+          ]
+        },
+        {
+          "name": "Pavilion Hotel Kuala Lumpur Managed by Banyan Tree",
+          "stars": 5,
+          "hotelId": "lp18e557",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 3,
+              "cheapestRefundable": null,
+              "cheapestNonRefundable": {
+                "room": "Courtyard Oasis Room ",
+                "board": "Room Only",
+                "price": 279.64,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 97,
+              "cheapestRefundable": {
+                "room": "City Oasis King ",
+                "board": "Breakfast Included",
+                "price": 327.39,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 159.15,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T00:00:00Z",
+                    "amount": 327.39,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "City Oasis King ",
+                "board": "Breakfast Included",
+                "price": 292.95,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 34.44
+            }
+          ]
+        },
+        {
+          "name": "Pan Pacific Serviced Suites Kuala Lumpur",
+          "stars": 5,
+          "hotelId": "lp6558980f",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 33,
+              "cheapestRefundable": {
+                "room": "One Bedroom Suite",
+                "board": "Room Only",
+                "price": 344.51,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T23:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T23:00:00Z",
+                    "amount": 344.51,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "One Bedroom Suite",
+                "board": "Room Only",
+                "price": 307.89,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 36.62
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 67,
+              "cheapestRefundable": {
+                "room": "One Bedroom Suite",
+                "board": "Breakfast Included",
+                "price": 342.08,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 171.04,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T00:00:00Z",
+                    "amount": 342.08,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "One Bedroom Suite",
+                "board": "Breakfast Included",
+                "price": 350.37,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -8.29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "SG",
+      "cityName": "Singapore",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "The Fullerton Hotel Singapore",
+          "stars": 5,
+          "hotelId": "lp2f0a1",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 45,
+              "cheapestRefundable": {
+                "room": "Premier Courtyard Room",
+                "board": "Room Only",
+                "price": 735.96,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T02:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T02:00:00Z",
+                    "amount": 735.96,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Premier Courtyard Room",
+                "board": "Room Only",
+                "price": 585.74,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 150.22
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 55,
+              "cheapestRefundable": {
+                "room": "Premier Courtyard Room",
+                "board": "Breakfast Included",
+                "price": 796.02,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T02:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T02:00:00Z",
+                    "amount": 796.02,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Premier Courtyard Room",
+                "board": "Breakfast Included",
+                "price": 625.54,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 170.48
+            }
+          ]
+        },
+        {
+          "name": "PARKROYAL COLLECTION Pickering, Singapore",
+          "stars": 5,
+          "hotelId": "lp66dcf",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 63,
+              "cheapestRefundable": {
+                "room": "Urban Deluxe King or Twin Room",
+                "board": "Room Only",
+                "price": 683.29,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 395.91,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 683.29,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Urban Room",
+                "board": "Room Only",
+                "price": 680.49,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 2.8
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 37,
+              "cheapestRefundable": {
+                "room": "Urban Deluxe King or Twin Room",
+                "board": "Breakfast Included",
+                "price": 751.92,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 751.92,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Collection Club King or Twin Room",
+                "board": "Breakfast Included",
+                "price": 1000.95,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -249.03
+            }
+          ]
+        },
+        {
+          "name": "The Clan Hotel Singapore by Far East Hospitality",
+          "stars": 5,
+          "hotelId": "lp65547954",
+          "offerCount": 51,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 24,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 508.78,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 258.56,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T00:00:00Z",
+                    "amount": 508.78,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 489.17,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 19.61
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 27,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 575.51,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 291.93,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T00:00:00Z",
+                    "amount": 575.51,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Premier Double",
+                "board": "Breakfast Included",
+                "price": 645.58,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -70.07
+            }
+          ]
+        },
+        {
+          "name": "PARKROYAL COLLECTION Marina Bay, Singapore",
+          "stars": 5,
+          "hotelId": "lp235eb",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 61,
+              "cheapestRefundable": {
+                "room": "Urban Deluxe King Room",
+                "board": "Room Only",
+                "price": 648.09,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 363.42,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 648.09,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Urban Deluxe King Room",
+                "board": "Room Only",
+                "price": 663.41,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -15.32
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 39,
+              "cheapestRefundable": {
+                "room": "Lifestyle Premier King Room",
+                "board": "Breakfast Included",
+                "price": 740.32,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 415.72,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 740.32,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Lifestyle Premier King Room",
+                "board": "Breakfast Included",
+                "price": 767.98,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -27.66
+            }
+          ]
+        },
+        {
+          "name": "Crowne Plaza Changi Airport by IHG",
+          "stars": 5,
+          "hotelId": "lp42115",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 75,
+              "cheapestRefundable": {
+                "room": "Standard Room Twin or King",
+                "board": "Room Only",
+                "price": 521.21,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2026-12-21T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2026-12-21T00:00:00Z",
+                    "amount": 260.61,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-22T00:00:00Z",
+                    "amount": 521.21,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "DOUBLE KING BED NON SMOKING",
+                "board": "Room Only",
+                "price": 614.96,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -93.75
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 25,
+              "cheapestRefundable": {
+                "room": "Standard Room",
+                "board": "Breakfast Included",
+                "price": 688.81,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T17:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T17:59:00Z",
+                    "amount": 688.81,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room Twin or King",
+                "board": "Breakfast Included",
+                "price": 691.81,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -3
+            }
+          ]
+        },
+        {
+          "name": "Marina Bay Sands",
+          "stars": 5,
+          "hotelId": "lp52e1e",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 51,
+              "cheapestRefundable": {
+                "room": "Sands Premier King Gardens by the Bay View",
+                "board": "Room Only",
+                "price": 2111.3,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T01:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T01:59:00Z",
+                    "amount": 2111.3,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 49,
+              "cheapestRefundable": {
+                "room": "Sands Premier King Gardens by the Bay View",
+                "board": "Breakfast Included",
+                "price": 2327.27,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 1163.63,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 2327.27,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "JP",
+      "cityName": "Tokyo",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Tokyo Bay Shiomi Prince Hotel",
+          "stars": 4,
+          "hotelId": "lp65560928",
+          "offerCount": 94,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 49,
+              "cheapestRefundable": {
+                "room": "Superior Twin Room",
+                "board": "Room Only",
+                "price": 418.46,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 234.37,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 418.46,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Twin Room",
+                "board": "Room Only",
+                "price": 372.48,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 45.98
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 45,
+              "cheapestRefundable": {
+                "room": "Superior King Room (Triple)",
+                "board": "Breakfast Included",
+                "price": 473.92,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 265.42,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 473.92,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior King Room for 3 People - Non-Smoking",
+                "board": "Breakfast Included",
+                "price": 694.19,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -220.27
+            }
+          ]
+        },
+        {
+          "name": "Hotel Sunroute Plaza Shinjuku",
+          "stars": 4,
+          "hotelId": "lp3ebc9",
+          "offerCount": 46,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 23,
+              "cheapestRefundable": {
+                "room": "Economy, Standard Double room, Semi-double room, Non-smoking [Reservations accepted until 2 AM on the same day]Simple Stay <room only> [Room only]",
+                "board": "Room Only",
+                "price": 364.38,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T01:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T01:00:00Z",
+                    "amount": 364.38,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Economy Double Non-Smoking",
+                "board": "Room Only",
+                "price": 338.1,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 26.28
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 23,
+              "cheapestRefundable": {
+                "room": "Economy, Standard Double room, Semi-double room, Non-smoking [Start Your Day with Energy from Breakfast]Simple Stay <With Breakfast> [Buffet breakfast]",
+                "board": "Breakfast Included",
+                "price": 430.09,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T01:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T01:00:00Z",
+                    "amount": 430.09,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Economy Double Non-Smoking",
+                "board": "Breakfast Included",
+                "price": 411.5,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 18.59
+            }
+          ]
+        },
+        {
+          "name": "Villa Fontaine Grand Haneda Airport - Directly connected to Haneda Airport Terminal 3",
+          "stars": 4,
+          "hotelId": "lp6555ad8e",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 74,
+              "cheapestRefundable": {
+                "room": "Run of House   Non Smoking",
+                "board": "Room Only",
+                "price": 321.83,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 321.82,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Twin Room, Non Smoking",
+                "board": "Room Only",
+                "price": 420.45,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -98.62
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 26,
+              "cheapestRefundable": {
+                "room": "Run of House   Non Smoking",
+                "board": "Breakfast Included",
+                "price": 378.69,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 378.69,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 378.69,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "The Royal Park Hotel Tokyo Haneda Airport Terminal 3",
+          "stars": 4,
+          "hotelId": "lp6f6b8",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 64,
+              "cheapestRefundable": {
+                "room": "Comfort Double Room (1 King Bed)",
+                "board": "Room Only",
+                "price": 400.74,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:59:00Z",
+                    "amount": 400.74,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Hollywood Twin Room",
+                "board": "Room Only",
+                "price": 426.17,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -25.43
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 36,
+              "cheapestRefundable": {
+                "room": "Premier Double Room (1 Queen Bed)",
+                "board": "Breakfast Included",
+                "price": 406.65,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:59:00Z",
+                    "amount": 406.65,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "THE BLOSSOM HIBIYA",
+          "stars": 4,
+          "hotelId": "lp1db0a1",
+          "offerCount": 32,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 16,
+              "cheapestRefundable": {
+                "room": "Superior Twin Room",
+                "board": "Room Only",
+                "price": 525.19,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 525.19,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 16,
+              "cheapestRefundable": {
+                "room": "Superior Twin Room",
+                "board": "Breakfast Included",
+                "price": 607.73,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 607.72,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "The Royal Park Hotel Iconic Tokyo Shiodome",
+          "stars": 4,
+          "hotelId": "lp32483",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 51,
+              "cheapestRefundable": {
+                "room": "Economy Double Room with Tokyo Tower View",
+                "board": "Room Only",
+                "price": 466.45,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 466.44,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Economy Double, 1 Double Bed",
+                "board": "Room Only",
+                "price": 643.3,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -176.85
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 49,
+              "cheapestRefundable": {
+                "room": "Economy Double Room",
+                "board": "Breakfast Included",
+                "price": 522.1,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:00:00Z",
+                    "amount": 522.1,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "KR",
+      "cityName": "Seoul",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "The Ambassador Seoul - A Pullman Hotel",
+          "stars": 5,
+          "hotelId": "lp23688",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 90,
+              "cheapestRefundable": {
+                "room": "Superior Room with 1 King Bed",
+                "board": "Room Only",
+                "price": 528.14,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T03:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T03:59:00Z",
+                    "amount": 264.07,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T03:59:00Z",
+                    "amount": 264.07,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Room with 1 King Bed",
+                "board": "Room Only",
+                "price": 448.91,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 79.23
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 10,
+              "cheapestRefundable": null,
+              "cheapestNonRefundable": {
+                "room": "Superior Room with 1 King Bed",
+                "board": "Breakfast Included",
+                "price": 528.14,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "LOTTE CITY HOTEL Myeongdong",
+          "stars": 4,
+          "hotelId": "lp879c3",
+          "offerCount": 50,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 40,
+              "cheapestRefundable": {
+                "room": "Superior Twin Room",
+                "board": "Room Only",
+                "price": 255.22,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T19:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T19:00:00Z",
+                    "amount": 255.22,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Twin Room",
+                "board": "Room Only",
+                "price": 397.39,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -142.17
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 10,
+              "cheapestRefundable": {
+                "room": "Superior Twin",
+                "board": "Breakfast Included",
+                "price": 341.67,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 155.56,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 155.56,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "L'Escape, a Luxury Collection Hotel, Seoul Myeongdong",
+          "stars": 4,
+          "hotelId": "lpf55ec",
+          "offerCount": 16,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 12,
+              "cheapestRefundable": {
+                "room": "Classic, Guest room, 1 King, City view",
+                "board": "Room Only",
+                "price": 579.16,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 260.62,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T10:00:00Z",
+                    "amount": 579.16,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Classic, Guest room, 1 King, City view",
+                "board": "Room Only",
+                "price": 492.29,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 86.87
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 4,
+              "cheapestRefundable": {
+                "room": "Classic, Guest room, 1 King, City view",
+                "board": "Breakfast Included",
+                "price": 696.7,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 320.48,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-21T10:00:00Z",
+                    "amount": 696.7,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "GLAD Gangnam COEX Center",
+          "stars": 4,
+          "hotelId": "lpc38ab",
+          "offerCount": 21,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 15,
+              "cheapestRefundable": {
+                "room": "Standard Twin",
+                "board": "Room Only",
+                "price": 233.86,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 233.86,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 233.86,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 6,
+              "cheapestRefundable": {
+                "room": "Standard Twin",
+                "board": "Breakfast Included",
+                "price": 277.52,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 277.52,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 277.52,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "L7 MYEONGDONG by LOTTE HOTELS",
+          "stars": 4,
+          "hotelId": "lp879c2",
+          "offerCount": 35,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 20,
+              "cheapestRefundable": {
+                "room": "Standard Double",
+                "board": "Room Only",
+                "price": 310.44,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 136.29,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 136.29,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 15,
+              "cheapestRefundable": {
+                "room": "Standard Double Room",
+                "board": "Breakfast Included",
+                "price": 392.88,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T00:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T00:59:00Z",
+                    "amount": 392.88,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "GLAD Mapo",
+          "stars": 4,
+          "hotelId": "lpd0984",
+          "offerCount": 26,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 18,
+              "cheapestRefundable": {
+                "room": "Standard Double Room",
+                "board": "Room Only",
+                "price": 326.19,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T10:00:00Z",
+                    "amount": 326.19,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 8,
+              "cheapestRefundable": {
+                "room": "Standard Double",
+                "board": "Breakfast Included",
+                "price": 394.08,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 394.08,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 394.08,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "HK",
+      "cityName": "Hong Kong",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "The Langham Hong Kong",
+          "stars": 5,
+          "hotelId": "lp2482b",
+          "offerCount": 69,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 49,
+              "cheapestRefundable": {
+                "room": "Superior Twin",
+                "board": "Room Only",
+                "price": 529.21,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 239.4,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 239.4,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior King",
+                "board": "Room Only",
+                "price": 580.47,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -51.26
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 20,
+              "cheapestRefundable": {
+                "room": "Superior King",
+                "board": "Breakfast Included",
+                "price": 645.05,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T10:00:00Z",
+                    "amount": 297.33,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 297.33,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Hotel ICON",
+          "stars": 5,
+          "hotelId": "lp5adf2",
+          "offerCount": 45,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 30,
+              "cheapestRefundable": null,
+              "cheapestNonRefundable": {
+                "room": "ICON 36 City View with King Bed",
+                "board": "Room Only",
+                "price": 721.9,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 15,
+              "cheapestRefundable": null,
+              "cheapestNonRefundable": {
+                "room": "ICON 36 King Room with City View",
+                "board": "Breakfast Included",
+                "price": 832.4,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Hyatt Centric Victoria Harbour",
+          "stars": 4,
+          "hotelId": "lpc067e",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 73,
+              "cheapestRefundable": {
+                "room": "2 Twin Beds",
+                "board": "Room Only",
+                "price": 509.39,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 254.69,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 254.69,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "2 Twin Beds",
+                "board": "Room Only",
+                "price": 433,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 76.39
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 27,
+              "cheapestRefundable": {
+                "room": "2 Twin Beds",
+                "board": "Breakfast Included",
+                "price": 537.47,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 268.8,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 268.8,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Cordis, Hong Kong - Langham Hospitality Group",
+          "stars": 5,
+          "hotelId": "lp35e93",
+          "offerCount": 75,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 43,
+              "cheapestRefundable": {
+                "room": "Superior Twin",
+                "board": "Room Only",
+                "price": 497.13,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 217,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 217,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Twin",
+                "board": "Room Only",
+                "price": 455.16,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 41.97
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 32,
+              "cheapestRefundable": {
+                "room": "Superior King",
+                "board": "Breakfast Included",
+                "price": 584.55,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 260.83,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 260.83,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior King",
+                "board": "Breakfast Included",
+                "price": 533.96,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 50.59
+            }
+          ]
+        },
+        {
+          "name": "Harbour Grand Hong Kong",
+          "stars": 5,
+          "hotelId": "lp4bfa4",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 86,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Room Only",
+                "price": 346.47,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T00:00:00Z",
+                    "amount": 346.47,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Harbour View",
+                "board": "Room Only",
+                "price": 373.38,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -26.91
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 14,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Breakfast Included",
+                "price": 451.36,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T00:00:00Z",
+                    "amount": 451.36,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Harbour View",
+                "board": "Breakfast Included",
+                "price": 469.09,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -17.73
+            }
+          ]
+        },
+        {
+          "name": "The Royal Garden Tsim Sha Tsui",
+          "stars": 5,
+          "hotelId": "lp51435",
+          "offerCount": 12,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 7,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 434.16,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 201.35,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 201.35,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Room Only",
+                "price": 369.02,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 65.14
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 5,
+              "cheapestRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 544.67,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 256.62,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 256.62,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Deluxe Room",
+                "board": "Breakfast Included",
+                "price": 479.73,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 64.94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "IL",
+      "cityName": "Tel Aviv",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Crowne Plaza Tel Aviv Beach by IHG",
+          "stars": 0,
+          "hotelId": "lp2452e",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 69,
+              "cheapestRefundable": {
+                "room": "Standard",
+                "board": "Room Only",
+                "price": 469.15,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T00:00:00Z",
+                    "amount": 216.17,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 469.15,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room",
+                "board": "Room Only",
+                "price": 595.63,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -126.48
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 30,
+              "cheapestRefundable": {
+                "room": "Standard",
+                "board": "Breakfast Included",
+                "price": 622.16,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-13T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-13T10:00:00Z",
+                    "amount": 259.87,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 622.16,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Standard Room",
+                "board": "Breakfast Included",
+                "price": 732.8,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -110.64
+            },
+            {
+              "board": "Half Board",
+              "offerCount": 1,
+              "cheapestRefundable": {
+                "room": "Standard",
+                "board": "Half Board",
+                "price": 748.82,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 748.8,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 748.81,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Alberto by Isrotel Design",
+          "stars": 4,
+          "hotelId": "lp6557b79b",
+          "offerCount": 26,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 13,
+              "cheapestRefundable": {
+                "room": "Double Room",
+                "board": "Room Only",
+                "price": 479.98,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 479.98,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 479.98,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 13,
+              "cheapestRefundable": {
+                "room": "Double Room",
+                "board": "Breakfast Included",
+                "price": 576.66,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T10:00:00Z",
+                    "amount": 576.66,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 576.66,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Carlton Tel Aviv Hotel – Luxury on the Beach",
+          "stars": 5,
+          "hotelId": "lp38d3f",
+          "offerCount": 48,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 24,
+              "cheapestRefundable": {
+                "room": "Standard Room with Sea View and Balcony",
+                "board": "Room Only",
+                "price": 797.67,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 437.82,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 797.67,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 24,
+              "cheapestRefundable": {
+                "room": "Standard Room with Sea View and Balcony",
+                "board": "Breakfast Included",
+                "price": 906.93,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T00:00:00Z",
+                    "amount": 497.8,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 906.93,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "The Vera",
+          "stars": 0,
+          "hotelId": "lpc38ba",
+          "offerCount": 6,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 3,
+              "cheapestRefundable": {
+                "room": "Classic Room",
+                "board": "Room Only",
+                "price": 687.78,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T07:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T07:59:00Z",
+                    "amount": 687.78,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 3,
+              "cheapestRefundable": {
+                "room": "Classic Room",
+                "board": "Breakfast Included",
+                "price": 760.14,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T07:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T07:59:00Z",
+                    "amount": 760.14,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Prima Tel Aviv Hotel",
+          "stars": 0,
+          "hotelId": "lp2e525",
+          "offerCount": 16,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 8,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Room Only",
+                "price": 322.91,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T20:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T20:00:00Z",
+                    "amount": 161.44,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 8,
+              "cheapestRefundable": {
+                "room": "Superior Room",
+                "board": "Breakfast Included",
+                "price": 376.09,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T20:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T20:00:00Z",
+                    "amount": 188.05,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        },
+        {
+          "name": "Port Tower by Isrotel Design",
+          "stars": 4,
+          "hotelId": "lp6557d39d",
+          "offerCount": 63,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 34,
+              "cheapestRefundable": {
+                "room": "Corner Room",
+                "board": "Room Only",
+                "price": 499.98,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T20:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T20:00:00Z",
+                    "amount": 232.28,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 29,
+              "cheapestRefundable": {
+                "room": "DOUBLE QUEEN SIZE BED",
+                "board": "Breakfast Included",
+                "price": 559.45,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-18T20:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-18T20:00:00Z",
+                    "amount": 559.45,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryCode": "GB",
+      "cityName": "London",
+      "status": "ok",
+      "hotels": [
+        {
+          "name": "Park Plaza County Hall London",
+          "stars": 4,
+          "hotelId": "lp3f160",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 71,
+              "cheapestRefundable": {
+                "room": "Superior Double",
+                "board": "Room Only",
+                "price": 696.28,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 696.28,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Double",
+                "board": "Room Only",
+                "price": 596.07,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 100.21
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 29,
+              "cheapestRefundable": {
+                "room": "Superior Twin",
+                "board": "Breakfast Included",
+                "price": 789.12,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 789.12,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior Room, 1 Double Bed",
+                "board": "Breakfast Included",
+                "price": 737.31,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 51.81
+            }
+          ]
+        },
+        {
+          "name": "Hampton By Hilton London City",
+          "stars": 4,
+          "hotelId": "lp31b8d",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 1,
+              "cheapestRefundable": null,
+              "cheapestNonRefundable": {
+                "room": "Room, 1 Queen Bed with Sofa bed",
+                "board": "Room Only",
+                "price": 299.1,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 99,
+              "cheapestRefundable": {
+                "room": "Twin Room",
+                "board": "Breakfast Included",
+                "price": 355.54,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-16T09:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-16T09:59:00Z",
+                    "amount": 355.54,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Twin Room",
+                "board": "Breakfast Included",
+                "price": 308.37,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 47.17
+            }
+          ]
+        },
+        {
+          "name": "Royal Lancaster London",
+          "stars": 5,
+          "hotelId": "lp19e0b",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 68,
+              "cheapestRefundable": {
+                "room": "Double or Twin Classic Room",
+                "board": "Room Only",
+                "price": 972.98,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 396.95,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 972.98,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Classic Room",
+                "board": "Room Only",
+                "price": 862.87,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 110.11
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 32,
+              "cheapestRefundable": {
+                "room": "Double or Twin Classic Room",
+                "board": "Breakfast Included",
+                "price": 1119.59,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T00:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T00:00:00Z",
+                    "amount": 470.25,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T00:00:00Z",
+                    "amount": 1119.59,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Classic Room",
+                "board": "Breakfast Included",
+                "price": 992.45,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 127.14
+            }
+          ]
+        },
+        {
+          "name": "Strand Palace",
+          "stars": 4,
+          "hotelId": "lp1bee9",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 73,
+              "cheapestRefundable": {
+                "room": "Classic Double",
+                "board": "Room Only",
+                "price": 440.45,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T10:00:00Z",
+                    "amount": 220.23,
+                    "currency": "USD"
+                  },
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 440.45,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Classic Double",
+                "board": "Room Only",
+                "price": 406.5,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 33.95
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 27,
+              "cheapestRefundable": {
+                "room": "Classic Double Room",
+                "board": "Breakfast Included",
+                "price": 488.72,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-17T23:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-17T23:00:00Z",
+                    "amount": 488.72,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Classic Double",
+                "board": "Breakfast Included",
+                "price": 488.82,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": -0.1
+            }
+          ]
+        },
+        {
+          "name": "Montcalm Royal London House, Autograph Collection",
+          "stars": 5,
+          "hotelId": "lp99719",
+          "offerCount": 76,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 42,
+              "cheapestRefundable": {
+                "room": "Superior King Room",
+                "board": "Room Only",
+                "price": 649.15,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 649.15,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": null,
+              "flexibilityCost": null
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 34,
+              "cheapestRefundable": {
+                "room": "Superior King Room",
+                "board": "Breakfast Included",
+                "price": 737.48,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-20T10:00:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-20T10:00:00Z",
+                    "amount": 737.48,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior, Guest room, 1 King",
+                "board": "Breakfast Included",
+                "price": 705.52,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 31.96
+            }
+          ]
+        },
+        {
+          "name": "The Dilly",
+          "stars": 5,
+          "hotelId": "lp1cb71",
+          "offerCount": 100,
+          "comparisons": [
+            {
+              "board": "Room Only",
+              "offerCount": 65,
+              "cheapestRefundable": {
+                "room": "Superior room with Double bed",
+                "board": "Room Only",
+                "price": 662.73,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T09:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T09:59:00Z",
+                    "amount": 662.73,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior room with Double bed",
+                "board": "Room Only",
+                "price": 596.45,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 66.28
+            },
+            {
+              "board": "Breakfast Included",
+              "offerCount": 35,
+              "cheapestRefundable": {
+                "room": "Superior room with Double bed",
+                "board": "Breakfast Included",
+                "price": 782.01,
+                "currency": "USD",
+                "refundable": true,
+                "freeCancellationUntil": "2027-01-19T09:59:00Z",
+                "fees": [
+                  {
+                    "from": "2027-01-19T09:59:00Z",
+                    "amount": 782.01,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              "cheapestNonRefundable": {
+                "room": "Superior room with Double bed",
+                "board": "Breakfast Included",
+                "price": 703.81,
+                "currency": "USD",
+                "refundable": false,
+                "freeCancellationUntil": null,
+                "fees": []
+              },
+              "flexibilityCost": 78.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
