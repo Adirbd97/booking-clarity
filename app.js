@@ -1,6 +1,7 @@
 // app.js: everything on the page. Reads the search form, asks our Cloudflare Worker
-// for cities and live rates, and shows one card per hotel.
-// Other files: fees.js (fee math), timezones.js (hotel time zone), i18n.js (all texts).
+// for cities, hotels and live rates, and shows one card per hotel plus a recommendation.
+// Other files: fees.js (fee math), compare.js (recommendation), timezones.js (hotel time zone),
+// i18n.js (all texts).
 
 const API_BASE = "https://booking-clarity-api.adirbd97.workers.dev";
 
@@ -21,6 +22,9 @@ const DEFAULT_COUNTRY = "PH";
 const DEFAULT_CITY = "Cebu City";
 const MAX_NIGHTS = 30;
 const MAX_CITY_SUGGESTIONS = 100; // long lists (thousands of US cities) are filtered as you type
+const MAX_ADULTS = 8;              // same limit as the Worker
+const DEFAULT_ADULTS = 2;
+const HOTEL_SEARCH_DELAY_MS = 350; // wait until the visitor stops typing before searching
 const VISITOR_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 // ---------- State ----------
@@ -33,6 +37,8 @@ let resultsState = null;      // what the results area shows: { kind, key, value
 let formError = null;         // the current form error: { key, values, field }
 let zoneMode = "mine";        // "What if I cancel?" clock: "mine" or "hotel"
 const cityLists = new Map();  // countryCode -> ["Cebu City", ...], or "error" if loading failed
+// One entry per hotel box: suggestions found (label -> hotel), the hotel picked, and its status line.
+const hotelSlots = [0, 1].map(() => ({ found: new Map(), chosen: null, status: null, timer: null, request: 0 }));
 
 // ---------- Small helpers ----------
 
@@ -122,8 +128,10 @@ function setLanguage(newLang, save) {
 
   fillCountries();
   fillCurrencies();
+  fillAdults();
   fillZoneOptions();
   showCityStatus();
+  hotelSlots.forEach((state, slot) => showHotelStatus(slot));
   showFormError();
   render();
 }
@@ -149,6 +157,17 @@ function fillCurrencies() {
     .map(code => '<option value="' + code + '"' + (code === selected ? " selected" : "") + ">" +
                  code + " · " + escapeHtml(names.of(code)) + "</option>")
     .join("");
+}
+
+function fillAdults() {
+  const select = $("adults");
+  const selected = Number(select.value) || DEFAULT_ADULTS;
+  let options = "";
+  for (let count = 1; count <= MAX_ADULTS; count++) {
+    options += '<option value="' + count + '"' + (count === selected ? " selected" : "") + ">" +
+               escapeHtml(t("adults.option", { count })) + "</option>";
+  }
+  select.innerHTML = options;
 }
 
 // Default stay: 6 weeks from today, 2 nights. Default cancel time: now.
@@ -225,6 +244,108 @@ function findCity(typed) {
   return cities.find(city => normalizeName(city) === wanted) ?? null;
 }
 
+// ---------- Hotels ----------
+
+const hotelInput = slot => $("hotel" + (slot + 1));
+const hotelOptions = slot => $("hotel" + (slot + 1) + "-options");
+
+// The city to search hotels in: the list's spelling, or what was typed if there is no list.
+function chosenCity() {
+  const typed = $("city").value.trim();
+  if (!typed) return null;
+  const cities = currentCities();
+  if (Array.isArray(cities) && cities.length > 0) return findCity(typed);
+  return typed;
+}
+
+// Suggestion text for a hotel. Two hotels with the same name are told apart by their address.
+function hotelLabel(hotel, hotels) {
+  const sameName = hotels.filter(other => other.name === hotel.name).length > 1;
+  return sameName && hotel.address ? hotel.name + " · " + hotel.address : hotel.name;
+}
+
+// The hotel whose suggestion matches the text (any upper/lower case), or null.
+function findHotel(slot, text) {
+  const found = hotelSlots[slot].found;
+  if (found.has(text)) return found.get(text);
+  const wanted = normalizeName(text);
+  for (const [label, hotel] of found) {
+    if (normalizeName(label) === wanted) return hotel;
+  }
+  return null;
+}
+
+function setHotelStatus(slot, status) {
+  hotelSlots[slot].status = status; // { key, values }, kept so it can be translated again
+  showHotelStatus(slot);
+}
+
+function showHotelStatus(slot) {
+  const status = hotelSlots[slot].status;
+  $("hotel" + (slot + 1) + "-status").textContent = status ? t(status.key, status.values) : "";
+}
+
+function showChosen(slot) {
+  setHotelStatus(slot, { key: "hotel.chosen", values: { name: hotelSlots[slot].chosen.name } });
+}
+
+function onHotelInput(slot) {
+  const state = hotelSlots[slot];
+  const text = hotelInput(slot).value;
+  state.chosen = findHotel(slot, text);
+  clearTimeout(state.timer);
+  if (formError?.field === hotelInput(slot).id) {
+    formError = null;
+    showFormError();
+  }
+  if (state.chosen) return showChosen(slot);
+  if (text.trim().length < 2) return setHotelStatus(slot, null);
+  if (!chosenCity()) return setHotelStatus(slot, { key: "hotel.needCity" });
+  state.timer = setTimeout(() => searchHotels(slot), HOTEL_SEARCH_DELAY_MS);
+}
+
+async function searchHotels(slot) {
+  const state = hotelSlots[slot];
+  const name = hotelInput(slot).value.trim();
+  const city = chosenCity();
+  const request = ++state.request; // answers to older searches are ignored
+  setHotelStatus(slot, { key: "hotel.searching" });
+
+  let hotels;
+  try {
+    const params = new URLSearchParams({ countryCode: $("country").value, cityName: city, hotelName: name });
+    const response = await fetch(API_BASE + "/hotels?" + params);
+    if (!response.ok) throw new Error("status " + response.status);
+    hotels = (await response.json()).hotels ?? [];
+  } catch (error) {
+    console.error("Hotel search failed:", error);
+    if (request === state.request) setHotelStatus(slot, { key: "hotel.searchFailed" });
+    return;
+  }
+  if (request !== state.request) return;
+
+  state.found = new Map(hotels.map(hotel => [hotelLabel(hotel, hotels), hotel]));
+  hotelOptions(slot).innerHTML = [...state.found.keys()]
+    .map(label => '<option value="' + escapeHtml(label) + '"></option>').join("");
+  state.chosen = findHotel(slot, hotelInput(slot).value); // the typed text may already be a full name
+  if (state.chosen) showChosen(slot);
+  else if (hotels.length > 0) setHotelStatus(slot, { key: "hotel.found", values: { count: hotels.length } });
+  else setHotelStatus(slot, { key: "hotel.noneFound", values: { name, city } });
+}
+
+// A new country or city: the hotels picked before are no longer valid.
+function resetHotels() {
+  hotelSlots.forEach((state, slot) => {
+    clearTimeout(state.timer);
+    state.request++;
+    state.found = new Map();
+    state.chosen = null;
+    hotelInput(slot).value = "";
+    hotelOptions(slot).innerHTML = "";
+    setHotelStatus(slot, null);
+  });
+}
+
 // ---------- Form checks (before calling the Worker) ----------
 
 // Returns { key, values, field } for the first problem, or null when the search can run.
@@ -236,6 +357,11 @@ function checkForm() {
   if (Array.isArray(cities) && cities.length > 0 && !findCity(typed)) {
     return { key: "city.notInList", values: { city: typed, countryCode: $("country").value }, field: "city" };
   }
+
+  const [first, second] = hotelSlots;
+  if (!first.chosen) return { key: hotelInput(0).value.trim() ? "hotel.pick" : "hotel.required", field: "hotel1" };
+  if (hotelInput(1).value.trim() && !second.chosen) return { key: "hotel.pick", field: "hotel2" };
+  if (second.chosen && second.chosen.id === first.chosen.id) return { key: "hotel.same", field: "hotel2" };
 
   const checkin = $("checkin").value;
   const checkout = $("checkout").value;
@@ -356,10 +482,70 @@ function hotelHtml(hotel, currency, cancelMs) {
   const stars = hotel.stars
     ? '<span class="stars" role="img" aria-label="' + escapeHtml(t("results.stars", { count: hotel.stars })) + '">' + "★".repeat(hotel.stars) + "</span>"
     : "";
-  return '<article class="card hotel"><h3>' + bdi(hotel.name ?? hotel.hotelId) + " " + stars + "</h3>" +
+  const head = '<article class="card hotel"><h3>' + bdi(hotel.name ?? hotel.hotelId) + " " + stars + "</h3>";
+  if (hotel.comparisons.length === 0) {
+    return head + '<p class="message no-offers">' + tHtml("results.noOffers") + "</p></article>";
+  }
+  return head +
          '<p class="offer-count">' + tHtml("results.offerCount", { count: hotel.offerCount }) + "</p>" +
          hotel.comparisons.map(c => comparisonHtml(c, currency, cancelMs)).join("") +
          "</article>";
+}
+
+// ---------- "Which option is the best value?" ----------
+
+function boardHtml(offer) {
+  const key = boardKey(offer.board);
+  return key ? tHtml(key) : bdi(offer.board);
+}
+
+function percentText(value) {
+  return new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 1 }).format(value);
+}
+
+// One reason from compare.js -> one sentence in the visitor's language.
+function reasonHtml(reason, hotels, currency) {
+  const name = index => "<strong>" + bdi(hotels[index].name ?? hotels[index].hotelId) + "</strong>";
+  const values = {};
+  if (reason.hotel !== undefined) values.hotel = name(reason.hotel);
+  if (reason.otherHotel !== undefined) values.otherHotel = name(reason.otherHotel);
+  if (reason.offer) {
+    values.board = boardHtml(reason.offer);
+    values.amount = "<strong>" + bdi(money(reason.offer.price, currency)) + "</strong>";
+  }
+  if (reason.otherOffer) values.otherBoard = boardHtml(reason.otherOffer);
+  if (reason.extra !== undefined && reason.extra !== null) values.extra = bdi(money(reason.extra, currency));
+  if (reason.percent !== undefined && reason.percent !== null) values.percent = bdi(percentText(reason.percent));
+  return tHtml(reason.key, values);
+}
+
+function verdictHtml(result, cancelMs) {
+  const { pick, reasons } = recommend(result.hotels);
+  const currency = result.currency;
+  let html = '<section class="card verdict" aria-labelledby="verdict-title">' +
+             '<h2 id="verdict-title" class="section-title">' + tHtml("verdict.title") + "</h2>";
+  if (!pick) {
+    return html + '<p class="verdict-pick">' + reasonHtml(reasons[0], result.hotels, currency) + "</p></section>";
+  }
+
+  const [main, ...others] = reasons;
+  // Details of the recommended offer: its deadline, and the fee at the moment chosen above.
+  const details = [];
+  if (pick.offer.refundable && pick.offer.freeCancellationUntil) {
+    details.push(tHtml("reason.freeUntil", { time: momentHtml(pick.offer.freeCancellationUntil) }));
+  }
+  const fee = feeAt(pick.offer, cancelMs);
+  if (fee !== null) {
+    details.push(tHtml("reason.feeAtMoment", { amount: "<strong>" + bdi(money(fee, currency)) + "</strong>" }));
+  }
+
+  html += '<p class="verdict-pick"><span class="verdict-mark" aria-hidden="true">✓</span> ' +
+          reasonHtml(main, result.hotels, currency) + "</p>";
+  const items = details.concat(others.map(reason => reasonHtml(reason, result.hotels, currency)));
+  if (items.length > 0) html += '<ul class="verdict-reasons">' + items.map(item => "<li>" + item + "</li>").join("") + "</ul>";
+  html += '<p class="note">' + tHtml("verdict.rule", { percent: bdi(percentText(FLEXIBILITY_LIMIT)) }) + "</p>" +
+          '<p class="note">' + tHtml("verdict.disclaimer") + "</p>";
+  return html + "</section>";
 }
 
 function render() {
@@ -381,14 +567,12 @@ function render() {
   }
 
   const result = lastResult;
-  if (result.hotels.length === 0) {
-    output.innerHTML = '<p class="card message">' + tHtml("results.none", { city: bdi(result.cityName) }) + "</p>";
-    return;
-  }
   const cancelMs = cancelAtMs();
+  const listClass = result.hotels.length === 2 ? "hotel-list hotel-list-compare" : "hotel-list";
   output.innerHTML =
     '<p class="warning">⚠ ' + tHtml("results.warning", { earlier: "<strong>" + tHtml("results.earlier") + "</strong>" }) + "</p>" +
-    '<div class="hotel-list">' + result.hotels.map(h => hotelHtml(h, result.currency, cancelMs)).join("") + "</div>";
+    '<div class="' + listClass + '">' + result.hotels.map(h => hotelHtml(h, result.currency, cancelMs)).join("") + "</div>" +
+    verdictHtml(result, cancelMs);
 }
 
 function showResults(state) {
@@ -410,9 +594,12 @@ async function search(event) {
 
   const cityName = findCity($("city").value) ?? $("city").value.trim();
   $("city").value = cityName; // show the list's spelling
+  const chosen = hotelSlots.map(state => state.chosen).filter(Boolean);
   const params = new URLSearchParams({
     countryCode: $("country").value,
     cityName,
+    hotelIds: chosen.map(hotel => hotel.id).join(","),
+    adults: $("adults").value,
     currency: $("currency").value,
     checkin: $("checkin").value,
     checkout: $("checkout").value
@@ -441,6 +628,11 @@ async function search(event) {
 
   // Keep the chosen cancel moment when the hotel time zone changes (e.g. Bangkok -> Tokyo).
   const keepMoment = cancelAtMs();
+  // The Worker returns prices only; names and stars come from the hotel search.
+  body.hotels = body.hotels.map(hotel => {
+    const info = chosen.find(c => c.id === hotel.hotelId) ?? {};
+    return { ...hotel, name: info.name, stars: info.stars };
+  });
   lastResult = body;
   hotelZone = hotelTimeZone(body.countryCode);
   fillZoneOptions();
@@ -460,6 +652,7 @@ function start() {
   $("search-form").addEventListener("submit", search);
   $("country").addEventListener("change", () => {
     $("city").value = "";
+    resetHotels();
     formError = null;
     showFormError();
     fillCityOptions();
@@ -467,10 +660,14 @@ function start() {
   });
   $("city").addEventListener("input", () => {
     fillCityOptions();
+    if (hotelSlots.some((state, slot) => hotelInput(slot).value)) resetHotels(); // hotels belong to a city
     if (formError?.field === "city") {
       formError = null;
       showFormError();
     }
+  });
+  document.querySelectorAll(".hotel-input").forEach(input => {
+    input.addEventListener("input", () => onHotelInput(Number(input.dataset.slot)));
   });
   $("cancel-at").addEventListener("input", () => { if (lastResult) render(); });
   $("cancel-zone").addEventListener("change", event => {
@@ -484,7 +681,6 @@ function start() {
   });
 
   loadCities(DEFAULT_COUNTRY);
-  search();
 }
 
 start();
