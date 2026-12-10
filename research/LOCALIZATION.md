@@ -1,7 +1,7 @@
 # Localization QA Report: Hebrew (RTL)
 
 **Product:** Booking Clarity website · **Languages:** English (source), Hebrew (target)
-**Version:** 3.0 · **Tested:** December 2026 · **Browser:** Chromium (desktop 1280 px, phone 360–390 px)
+**Version:** 3.1 · **Tested:** December 2026 · **Browser:** Chromium (desktop 1280 px, phone 360–390 px)
 
 ## Scope
 
@@ -29,13 +29,15 @@
 | L-02 | Plurals | `"1 offers compared"`. Hebrew has its own rules: a special form for 1 ("הצעה אחת", number after the noun) and for 2. | Medium | Plural forms per language, chosen with `Intl.PluralRules` (`one`, `two`, `other`). |
 | L-03 | Layout (RTL) | The warning box used `border-left`, so in Hebrew its colored edge was on the wrong side. The fee badge used `margin-left`. | Medium | CSS logical properties: `border-inline-start`, `margin-inline-start`. They follow the text direction. |
 | L-04 | Mixed direction (bidi) | English hotel names, room names and amounts inside Hebrew sentences can come out in the wrong order (for example, a currency code jumping to the other side of the number). | High | Every value from the API and every amount is wrapped in `<bdi>`, which isolates its direction. Checked in close-up screenshots. |
-| L-05 | Text expansion | Currency names are longer in Hebrew ("דולר אמריקאי" vs "US Dollar") and were cut off in the currency field. | Low | The currency field spans two columns on wide screens. |
+| L-05 | Text expansion | Currency names are longer in Hebrew ("דולר אמריקאי" vs "US Dollar") and were cut off in the currency field. | Low | On wide screens the form uses three equal, wider columns. |
 | L-06 | Date and time format | English shows "Fri 22 Jan 2027, 3:59 am"; Hebrew readers expect a 24-hour clock and Hebrew day and month names. | Medium | `Intl.DateTimeFormat("he-IL")` with the 24-hour clock: "יום ו׳, 22 בינו׳ 2027, 3:59". |
 | L-07 | API content | Board names arrive in English ("Room Only", "Breakfast Included"). | Low | The common board names are translated ("לינה בלבד", "כולל ארוחת בוקר"). Unknown names are shown as the hotel wrote them. |
 | L-08 | Country names | The country list was in English and sorted by English names. | Medium | `Intl.DisplayNames` gives Hebrew country names; the list is sorted with Hebrew collation. |
 | L-09 | Server messages | The Worker's error messages are in English only. | Medium | The page checks the form first (city, dates) and shows its own translated messages. A rare server error shows a Hebrew sentence with the English detail inside it. |
 | L-10 | Accessibility | Star ratings were read by screen readers as "★★★★". | Low | A translated label: "4 כוכבים" / "4 stars". |
 | L-11 | Logo | In RTL the logo "BookingClarity" could flip its parts. | Low | The logo is marked `dir="ltr"`: a brand name stays as it is. |
+| L-12 | Plurals | The guests list needs "1 adult" / "2 adults" in English and "מבוגר אחד" / "2 מבוגרים" in Hebrew. | Low | Plural forms in `i18n.js`. |
+| L-13 | Recommendation | The recommendation sentences combine hotel names, board types, amounts and percentages. Built by joining, they could not be translated. | High | `compare.js` returns reasons as data (a key and values); each reason is one translated sentence with placeholders. |
 
 ## Known limitations (not fixed, by design)
 

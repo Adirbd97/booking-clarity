@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1 - December 2026
+
+- **Search a specific hotel by name** instead of seeing the first 6 hotels of the city.
+  New Worker endpoint `/hotels`; suggestions appear after the visitor stops typing.
+- **Compare two hotels** side by side.
+- **"Which option is the best value?"**: a recommendation with its reasons (lowest price,
+  cost of free cancellation, price gap between the hotels, the fee at the chosen cancel moment).
+- **Guests:** 1 to 8 adults. "No availability" from LiteAPI is shown as "no offers", not as an error.
+- 106 unit tests and 27 browser tests.
+
 ## 3.0 - December 2026
 
 - **City list:** choose a country, then a city from its list (type to filter). Cities that are

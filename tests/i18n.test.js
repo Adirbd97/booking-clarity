@@ -73,7 +73,7 @@ test("plural forms follow each language's rules", () => {
 
 test("a missing key falls back to English, then to the key itself", () => {
   const t = createTranslator("xx");
-  assert.equal(t("search.button"), "Compare hotels");
+  assert.equal(t("search.button"), "Check prices");
   assert.equal(t("no.such.key"), "no.such.key");
 });
 

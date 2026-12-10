@@ -29,7 +29,7 @@ body {
 }
 
 .container {
-  max-width: 760px;
+  max-width: 960px; /* room for two hotel cards side by side */
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -180,6 +180,7 @@ button:focus-visible {
 
 .search select,
 .fields input,
+.hotel-fields input,
 .cancel-box input {
   width: 100%;
   min-width: 0;
@@ -345,7 +346,8 @@ select:focus-visible {
   margin: 4px 0 8px;
 }
 
-.fields input[aria-invalid="true"] {
+.fields input[aria-invalid="true"],
+.hotel-fields input[aria-invalid="true"] {
   border-color: var(--red);
 }
 
@@ -365,11 +367,65 @@ select:focus-visible {
   background-color: var(--bg);
 }
 
-/* Currency names are long in some languages ("דולר אמריקאי"), so this field gets two columns on wide screens. */
+/* Wide screens: three equal columns (2 rows of 3 fields), wide enough for long
+   currency names in Hebrew ("דולר אמריקאי"). */
 @media (min-width: 700px) {
-  .field-currency {
-    grid-column: span 2;
+  .fields {
+    grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ---------- Hotel search ---------- */
+.hotel-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+
+.hotel-fields .field-status {
+  margin-top: 4px;
+}
+
+#compare {
+  margin: 4px 0 8px;
+}
+
+/* ---------- Two hotels side by side ---------- */
+@media (min-width: 800px) {
+  .hotel-list-compare {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.no-offers {
+  margin-top: 12px;
+}
+
+/* ---------- "Which option is the best value?" ---------- */
+.verdict {
+  margin-top: 16px;
+  border-inline-start: 4px solid var(--green);
+}
+
+.verdict-pick {
+  font-size: 1.05rem;
+  margin: 8px 0;
+}
+
+.verdict-mark {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.verdict-reasons {
+  margin: 0 0 12px;
+  padding-inline-start: 20px;
+}
+
+.verdict-reasons li {
+  margin-bottom: 4px;
 }
 
 /* ---------- Phones ---------- */

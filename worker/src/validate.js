@@ -53,3 +53,37 @@ export function validateDestination(countryCode, cityName, currency) {
   }
   return null;
 }
+
+// ---------- Guests and specific hotels ----------
+
+export const MAX_ADULTS = 8;
+export const MAX_COMPARE = 2;
+
+// Adults in one room: a whole number from 1 to 8. Missing means 2 (the old default).
+export function validateAdults(adults) {
+  if (adults === null || adults === undefined || adults === "") return null;
+  if (!/^\d+$/.test(String(adults)) || Number(adults) < 1 || Number(adults) > MAX_ADULTS) {
+    return "adults must be a whole number from 1 to " + MAX_ADULTS;
+  }
+  return null;
+}
+
+// Part of a hotel name to search for: letters and digits from any language, and common punctuation.
+export function validateHotelName(text) {
+  const name = (text ?? "").trim();
+  if (name.length < 2) return "Please type at least 2 letters of the hotel name";
+  if (!/^[\p{L}\p{M}\p{N} .,'&()-]{2,60}$/u.test(name)) {
+    return "hotelName can contain only letters, numbers, spaces and . , ' & ( ) - (max 60 characters)";
+  }
+  return null;
+}
+
+// "lp58791,lp2eace" -> { ids: ["lp58791", "lp2eace"] }, or { error } for anything else.
+export function parseHotelIds(text) {
+  const ids = String(text ?? "").split(",").map(id => id.trim()).filter(Boolean);
+  if (ids.length === 0) return { error: "Please choose at least one hotel" };
+  if (ids.length > MAX_COMPARE) return { error: "You can compare at most " + MAX_COMPARE + " hotels" };
+  if (!ids.every(id => /^[A-Za-z0-9_-]{1,40}$/.test(id))) return { error: "hotelIds must be LiteAPI hotel IDs, separated by commas" };
+  if (new Set(ids).size !== ids.length) return { error: "Please choose two different hotels" };
+  return { ids };
+}

@@ -27,8 +27,8 @@
     <form class="card search live-search" id="search-form" aria-labelledby="search-title" novalidate>
       <p class="eyebrow" data-i18n="search.eyebrow">Live hotel rates</p>
       <h2 id="search-title" class="section-title" data-i18n="search.title">Is flexible worth it?</h2>
-      <p class="note" data-i18n="search.intro">For each hotel, compare the cheapest free-cancellation rate with the cheapest
-        non-refundable rate, for the same board type (for example, room only vs room only).</p>
+      <p class="note" data-i18n="search.intro">Find the hotel you want, or two hotels to compare. See the cheapest
+        free-cancellation and non-refundable rates, what cancelling would cost, and which option is the best value.</p>
 
       <div class="fields">
         <div class="field">
@@ -51,15 +51,39 @@
           <label for="checkout" data-i18n="field.checkout">Check-out</label>
           <input type="date" id="checkout" required>
         </div>
+        <div class="field">
+          <label for="adults" data-i18n="field.adults">Guests</label>
+          <select id="adults"></select>
+        </div>
         <div class="field field-currency">
           <label for="currency" data-i18n="field.currency">Currency</label>
           <select id="currency"></select>
         </div>
-        <button type="submit" id="compare" data-i18n="search.button">Compare hotels</button>
       </div>
       <p class="note field-status" id="city-status" aria-live="polite"></p>
+
+      <!-- Hotel search: type part of the name, then pick the hotel from the suggestions. -->
+      <div class="hotel-fields">
+        <div class="field">
+          <label for="hotel1" data-i18n="field.hotel1">Hotel</label>
+          <input type="text" id="hotel1" class="hotel-input" data-slot="0" list="hotel1-options" maxlength="60"
+                 autocomplete="off" dir="auto" aria-describedby="hotel1-status"
+                 data-i18n-placeholder="hotel.placeholder" placeholder="Type the hotel name">
+          <datalist id="hotel1-options"></datalist>
+          <p class="note field-status" id="hotel1-status" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="hotel2" data-i18n="field.hotel2">Second hotel (optional, to compare)</label>
+          <input type="text" id="hotel2" class="hotel-input" data-slot="1" list="hotel2-options" maxlength="60"
+                 autocomplete="off" dir="auto" aria-describedby="hotel2-status"
+                 data-i18n-placeholder="hotel.placeholder" placeholder="Type the hotel name">
+          <datalist id="hotel2-options"></datalist>
+          <p class="note field-status" id="hotel2-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <button type="submit" id="compare" data-i18n="search.button">Check prices</button>
       <p class="message form-error" id="form-error" role="alert" hidden></p>
-      <p class="note" data-i18n="search.footnote">2 adults, 1 room. Up to 6 hotels per search.</p>
+      <p class="note" data-i18n="search.footnote">1 room. Prices are for the whole stay.</p>
     </form>
 
     <section class="card search cancel-box" id="cancel-box" hidden aria-labelledby="cancel-title">
@@ -90,6 +114,7 @@
   <script src="i18n.js"></script>
   <script src="timezones.js"></script>
   <script src="fees.js"></script>
+  <script src="compare.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
