@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,62 +8,87 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Texts marked with data-i18n are replaced from i18n.js when the language changes.
+       The English text here is what visitors see if JavaScript does not run. -->
   <header class="site-header">
     <div class="container">
-      <p class="logo">Booking<span>Clarity</span></p>
-      <h1>Know what cancelling will cost before you decide.</h1>
+      <div class="header-row">
+        <p class="logo" dir="ltr">Booking<span>Clarity</span></p>
+        <div class="lang-switch" role="group" data-i18n-aria-label="lang.switchLabel" aria-label="Language">
+          <button type="button" class="lang-button" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-button" data-lang="he" lang="he" aria-pressed="false">עברית</button>
+        </div>
+      </div>
+      <h1 data-i18n="header.tagline">Know what cancelling will cost before you decide.</h1>
     </div>
   </header>
 
   <main class="container">
-    <form class="card search live-search" id="search-form" aria-labelledby="search-title">
-      <p class="eyebrow">Live hotel rates</p>
-      <h2 id="search-title" class="section-title">Is flexible worth it?</h2>
-      <p class="note">For each hotel, compare the cheapest free-cancellation rate with the cheapest
+    <form class="card search live-search" id="search-form" aria-labelledby="search-title" novalidate>
+      <p class="eyebrow" data-i18n="search.eyebrow">Live hotel rates</p>
+      <h2 id="search-title" class="section-title" data-i18n="search.title">Is flexible worth it?</h2>
+      <p class="note" data-i18n="search.intro">For each hotel, compare the cheapest free-cancellation rate with the cheapest
         non-refundable rate, for the same board type (for example, room only vs room only).</p>
 
       <div class="fields">
         <div class="field">
-          <label for="country">Country</label>
+          <label for="country" data-i18n="field.country">Country</label>
           <select id="country"></select>
         </div>
-        <div class="field">
-          <label for="city">City</label>
-          <input type="text" id="city" value="Cebu City" maxlength="60" autocomplete="off" required>
+        <div class="field field-city">
+          <label for="city" data-i18n="field.city">City</label>
+          <!-- A text box with suggestions: type a few letters, then pick a city from the list. -->
+          <input type="text" id="city" list="city-options" maxlength="60" autocomplete="off" dir="auto"
+                 aria-describedby="city-status" data-i18n-placeholder="city.placeholder"
+                 placeholder="Start typing, then pick from the list">
+          <datalist id="city-options"></datalist>
         </div>
         <div class="field">
-          <label for="checkin">Check-in</label>
+          <label for="checkin" data-i18n="field.checkin">Check-in</label>
           <input type="date" id="checkin" required>
         </div>
         <div class="field">
-          <label for="checkout">Check-out</label>
+          <label for="checkout" data-i18n="field.checkout">Check-out</label>
           <input type="date" id="checkout" required>
         </div>
-        <div class="field">
-          <label for="currency">Currency</label>
+        <div class="field field-currency">
+          <label for="currency" data-i18n="field.currency">Currency</label>
           <select id="currency"></select>
         </div>
-        <button type="submit" id="compare">Compare hotels</button>
+        <button type="submit" id="compare" data-i18n="search.button">Compare hotels</button>
       </div>
-      <p class="note">2 adults, 1 room. Up to 6 hotels per search.</p>
+      <p class="note field-status" id="city-status" aria-live="polite"></p>
+      <p class="message form-error" id="form-error" role="alert" hidden></p>
+      <p class="note" data-i18n="search.footnote">2 adults, 1 room. Up to 6 hotels per search.</p>
     </form>
 
     <section class="card search cancel-box" id="cancel-box" hidden aria-labelledby="cancel-title">
-      <h2 id="cancel-title" class="section-title">What if I cancel?</h2>
-      <label for="cancel-at">Cancel on (your local time)</label>
-      <input type="datetime-local" id="cancel-at">
-      <p class="note">Every free-cancellation offer below shows the fee for this moment.</p>
+      <h2 id="cancel-title" class="section-title" data-i18n="cancel.title">What if I cancel?</h2>
+      <div class="cancel-fields">
+        <div class="field">
+          <label for="cancel-at" data-i18n="cancel.label">Cancel on</label>
+          <input type="datetime-local" id="cancel-at">
+        </div>
+        <div class="field">
+          <label for="cancel-zone" data-i18n="cancel.zone">Time zone</label>
+          <select id="cancel-zone"></select>
+        </div>
+      </div>
+      <p class="note" id="cancel-zone-note" hidden></p>
+      <p class="note" data-i18n="cancel.note">Every offer below shows what you would pay if you cancelled at this moment.</p>
     </section>
 
     <div id="results" aria-live="polite"></div>
   </main>
 
   <footer class="container site-footer">
-    <p>Live rates come from the LiteAPI sandbox (a test environment). They are not bookable prices and can change at any time.
-       Always check the final cancellation policy with your booking provider.
-       <a href="https://github.com/Adirbd97/booking-clarity">Source code and research</a></p>
+    <p><span data-i18n="footer.text">Live rates come from the LiteAPI sandbox (a test environment). They are not bookable prices and can change at any time.
+       Always check the final cancellation policy with your booking provider.</span>
+       <a href="https://github.com/Adirbd97/booking-clarity" data-i18n="footer.link">Source code and research</a></p>
   </footer>
 
+  <script src="i18n.js"></script>
+  <script src="timezones.js"></script>
   <script src="fees.js"></script>
   <script src="app.js"></script>
 </body>

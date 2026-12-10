@@ -1,0 +1,14 @@
+[
+  { "countryCode": "PH", "cityName": "Cebu City" },
+  { "countryCode": "PH", "cityName": "Manila" },
+  { "countryCode": "TH", "cityName": "Bangkok" },
+  { "countryCode": "TH", "cityName": "Phuket" },
+  { "countryCode": "VN", "cityName": "Ho Chi Minh City" },
+  { "countryCode": "MY", "cityName": "Kuala Lumpur" },
+  { "countryCode": "SG", "cityName": "Singapore" },
+  { "countryCode": "JP", "cityName": "Tokyo" },
+  { "countryCode": "KR", "cityName": "Seoul" },
+  { "countryCode": "HK", "cityName": "Hong Kong" },
+  { "countryCode": "IL", "cityName": "Tel Aviv" },
+  { "countryCode": "GB", "cityName": "London" }
+]

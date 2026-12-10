@@ -2,7 +2,8 @@
 // The LiteAPI key is stored as a secret (env.LITEAPI_KEY) and never sent to the browser.
 
 import { summarizeRates } from "./summarize.js";
-import { validateStayDates, validateDestination } from "./validate.js";
+import { validateStayDates, validateDestination, validateCountryCode } from "./validate.js";
+import { cityNames } from "./cities.js";
 
 const LITEAPI_BASE = "https://api.liteapi.travel/v3.0";
 
@@ -32,6 +33,10 @@ async function handleRequest(request, env) {
       message: "Hello from Booking Clarity",
       time: new Date().toISOString()
     });
+  }
+
+  if (url.pathname === "/cities") {
+    return getCities(env, params.get("countryCode"));
   }
 
   if (url.pathname === "/rates") {
@@ -71,6 +76,35 @@ async function callLiteApi(env, path, options = {}) {
     return { error: Response.json({ error: "LiteAPI returned status " + response.status }, { status: 502 }) };
   }
   return { data: await response.json() };
+}
+
+// City lists rarely change, so each one is kept for a day:
+// - in this Worker's memory (best effort: Cloudflare may restart the Worker at any time);
+// - in the visitor's browser, through the Cache-Control header.
+const CITY_CACHE_SECONDS = 24 * 60 * 60;
+const cityCache = new Map(); // countryCode -> { cities, savedAt }
+
+// GET /cities?countryCode=IL -> { countryCode: "IL", cities: ["Eilat", "Haifa", ...] }
+async function getCities(env, countryCode) {
+  const inputError = validateCountryCode(countryCode);
+  if (inputError) {
+    return Response.json({ error: inputError }, { status: 400 });
+  }
+
+  const cached = cityCache.get(countryCode);
+  let cities;
+  if (cached && Date.now() - cached.savedAt < CITY_CACHE_SECONDS * 1000) {
+    cities = cached.cities;
+  } else {
+    const result = await callLiteApi(env, "/data/cities?countryCode=" + countryCode);
+    if (result.error) return result.error; // errors are not cached
+    cities = cityNames(result.data);
+    cityCache.set(countryCode, { cities, savedAt: Date.now() });
+  }
+
+  return Response.json({ countryCode, cities }, {
+    headers: { "Cache-Control": "public, max-age=" + CITY_CACHE_SECONDS }
+  });
 }
 
 // The hotels we compare: the first few hotels LiteAPI lists for the city.
