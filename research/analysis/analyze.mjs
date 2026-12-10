@@ -20,12 +20,30 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 
 // Assumption, stated in the report: check-in is at 14:00 hotel time (the most common time we saw).
 export const CHECKIN_HOUR = "14:00";
+// A city needs at least this many pairs before we call it the most or least expensive.
+export const MIN_PAIRS = 5;
+// Pairs whose prices differ by more than this are listed for a manual check (often two different rooms).
+export const CHECK_ABOVE_PCT = 50;
+// The website's rule (compare.js): free cancellation is recommended up to 5% more.
+const SITE_RULE_PCT = 5;
 
 export function median(values) {
   const sorted = values.filter(v => Number.isFinite(v)).sort((a, b) => a - b);
   if (sorted.length === 0) return null;
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+// Quartiles (25%, 50%, 75%), "exclusive" method: the same as Python's statistics.quantiles.
+export function quartiles(values) {
+  const sorted = values.filter(v => Number.isFinite(v)).sort((a, b) => a - b);
+  if (sorted.length < 2) return null;
+  return [0.25, 0.5, 0.75].map(p => {
+    const position = p * (sorted.length + 1) - 1; // 0-based
+    const low = Math.min(Math.max(Math.floor(position), 0), sorted.length - 1);
+    const high = Math.min(low + 1, sorted.length - 1);
+    return sorted[low] + (sorted[high] - sorted[low]) * Math.min(Math.max(position - low, 0), 1);
+  });
 }
 
 const round = (value, digits = 1) => (value === null ? null : Math.round(value * 10 ** digits) / 10 ** digits);
@@ -55,6 +73,8 @@ export function pairRows(snapshot) {
           hotel: hotel.name ?? hotel.hotelId,
           board: comparison.board,
           currency: flexible.currency,
+          refundableRoom: flexible.room,
+          nonRefundableRoom: fixed.room,
           refundablePrice: flexible.price,
           nonRefundablePrice: fixed.price,
           difference: round(difference, 2),
@@ -88,7 +108,7 @@ export function citySummary(snapshot, rows) {
 }
 
 export function toCsv(rows) {
-  const columns = ["countryCode", "cityName", "hotel", "board", "currency", "refundablePrice", "nonRefundablePrice",
+  const columns = ["countryCode", "cityName", "hotel", "board", "currency", "refundableRoom", "nonRefundableRoom", "refundablePrice", "nonRefundablePrice",
                    "difference", "differencePct", "freeCancellationUntil", "leadHours"];
   const cell = value => {
     const text = value === null || value === undefined ? "" : String(value);
@@ -105,9 +125,10 @@ const signed = value => (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(va
 export function chartSvg(summary, meta) {
   const COLORS = { more: "#c2560c", cheaper: "#1a8a50", text: "#1f2933", muted: "#5b6776", axis: "#9aa5b1" };
   const cities = [...summary].sort((a, b) => (b.medianDifferencePct ?? -Infinity) - (a.medianDifferencePct ?? -Infinity));
-  const width = 640, labelWidth = 170, plotLeft = labelWidth + 10, plotRight = width - 70;
+  // Room on both sides of the bars for the value labels ("−18.1%"), so they never touch the city names.
+  const width = 640, labelWidth = 170, plotLeft = labelWidth + 64, plotRight = width - 64;
   const top = 78, rowHeight = 28, barHeight = 16;
-  const height = top + cities.length * rowHeight + 46;
+  const height = top + cities.length * rowHeight + 50;
   const extent = Math.max(5, ...cities.map(c => Math.abs(c.medianDifferencePct ?? 0)));
   const x = value => plotLeft + ((value + extent) / (2 * extent)) * (plotRight - plotLeft);
   const zero = x(0);
@@ -135,20 +156,26 @@ export function chartSvg(summary, meta) {
     }
     const end = x(value);
     const left = Math.min(zero, end), barWidth = Math.max(Math.abs(end - zero), 2);
-    parts.push(`<rect x="${left}" y="${middle - barHeight / 2}" width="${barWidth}" height="${barHeight}" rx="3" fill="${value > 0 ? COLORS.more : COLORS.cheaper}"><title>${escapeXml(city.cityName)}: ${signed(value)} (median of ${city.pairs} pairs)</title></rect>`);
+    const fewPairs = city.pairs < MIN_PAIRS; // drawn lighter: too little data to judge
+    parts.push(`<rect x="${left}" y="${middle - barHeight / 2}" width="${barWidth}" height="${barHeight}" rx="3" fill="${value > 0 ? COLORS.more : COLORS.cheaper}"${fewPairs ? ' fill-opacity="0.4"' : ""}><title>${escapeXml(city.cityName)}: ${signed(value)} (median of ${city.pairs} pairs)</title></rect>`);
     const labelX = value >= 0 ? left + barWidth + 6 : left - 6;
     parts.push(`<text x="${labelX}" y="${middle + 4}" font-size="12" font-weight="600" text-anchor="${value >= 0 ? "start" : "end"}" fill="${COLORS.text}">${signed(value)}</text>`);
   });
 
   const footY = top + cities.length * rowHeight + 22;
-  parts.push(`<text x="16" y="${footY}" font-size="11" fill="${COLORS.muted}">(n) = comparable pairs: same hotel and board type. LiteAPI sandbox test data, up to 6 hotels per city.</text>`);
-  parts.push(`<text x="16" y="${footY + 16}" font-size="11" fill="${COLORS.muted}">Check-in ${escapeXml(meta.checkin)}, ${meta.nights} nights, 2 adults, ${escapeXml(meta.currency)}. Collected ${escapeXml(meta.collectedAt.slice(0, 10))}.</text>`);
+  parts.push(`<text x="16" y="${footY}" font-size="11" fill="${COLORS.muted}">(n) = comparable pairs: same hotel and board type. Lighter bars: fewer than ${MIN_PAIRS} pairs, too few to judge.</text>`);
+  parts.push(`<text x="16" y="${footY + 16}" font-size="11" fill="${COLORS.muted}">LiteAPI sandbox test data, up to 6 hotels per city. Check-in ${escapeXml(meta.checkin)}, ${meta.nights} nights, 2 adults, ${escapeXml(meta.currency)}. Collected ${escapeXml(meta.collectedAt.slice(0, 10))}.</text>`);
   parts.push("</svg>");
   return parts.join("\n") + "\n";
 }
 
+// Pairs that differ so much that they are probably not comparable (e.g. a capsule bed vs a twin room).
+export function pairsToCheck(rows) {
+  return rows.filter(r => Math.abs(r.differencePct) > CHECK_ABOVE_PCT);
+}
+
 // Plain-language findings computed from the data (no hand-written numbers).
-export function findings(summary, rows) {
+export function findings(summary, rows, { minPairs = MIN_PAIRS } = {}) {
   const lines = [];
   const withData = summary.filter(c => c.medianDifferencePct !== null);
   if (rows.length === 0) return ["No comparable pairs were found in this snapshot."];
@@ -157,14 +184,27 @@ export function findings(summary, rows) {
   const cheaper = rows.filter(r => r.difference <= 0).length;
   lines.push(`Across all ${rows.length} comparable pairs in ${withData.length} cities, the median free-cancellation rate was ` +
              `${signed(round(overall))} compared with the non-refundable rate for the same hotel and board type.`);
+  const spread = quartiles(rows.map(r => r.differencePct));
+  if (spread) {
+    lines.push(`Half of the pairs were between ${signed(round(spread[0]))} and ${signed(round(spread[2]))} (the middle 50%).`);
+  }
   lines.push(`In ${cheaper} of ${rows.length} pairs (${Math.round((cheaper / rows.length) * 100)}%), the free-cancellation rate was ` +
              `the same price or cheaper, so flexibility cost nothing.`);
+  const withinRule = rows.filter(r => r.differencePct <= SITE_RULE_PCT).length;
+  lines.push(`With the website's rule (free cancellation is worth up to ${SITE_RULE_PCT}% more), flexibility would be recommended ` +
+             `in ${withinRule} of ${rows.length} pairs (${Math.round((withinRule / rows.length) * 100)}%).`);
 
-  if (withData.length >= 2) {
-    const sorted = [...withData].sort((a, b) => b.medianDifferencePct - a.medianDifferencePct);
+  const reliable = withData.filter(c => c.pairs >= minPairs);
+  if (reliable.length >= 2) {
+    const sorted = [...reliable].sort((a, b) => b.medianDifferencePct - a.medianDifferencePct);
     const most = sorted[0], least = sorted.at(-1);
-    lines.push(`Flexibility was most expensive in ${most.cityName} (median ${signed(most.medianDifferencePct)}, ${most.pairs} pairs) ` +
-               `and cheapest in ${least.cityName} (median ${signed(least.medianDifferencePct)}, ${least.pairs} pairs).`);
+    lines.push(`Among cities with at least ${minPairs} pairs, flexibility was most expensive in ${most.cityName} ` +
+               `(median ${signed(most.medianDifferencePct)}, ${most.pairs} pairs) and cheapest in ${least.cityName} ` +
+               `(median ${signed(least.medianDifferencePct)}, ${least.pairs} pairs).`);
+  }
+  const few = withData.filter(c => c.pairs < minPairs);
+  if (few.length) {
+    lines.push(`Too few pairs to judge (under ${minPairs}): ${few.map(c => c.cityName + " (" + c.pairs + ")").join(", ")}.`);
   }
 
   const lead = median(rows.map(r => r.leadHours));
@@ -172,9 +212,26 @@ export function findings(summary, rows) {
     lines.push(`Free cancellation typically ended about ${Math.round(lead)} hours (${(lead / 24).toFixed(1)} days) before a 14:00 check-in.`);
   }
 
+  const check = pairsToCheck(rows);
+  if (check.length) {
+    lines.push(`${check.length} pairs differ by more than ${CHECK_ABOVE_PCT}% and are listed below for a manual check.`);
+  }
+
   const missing = summary.filter(c => c.medianDifferencePct === null).map(c => c.cityName + (c.status === "error" ? " (error)" : ""));
   if (missing.length) lines.push(`No comparable pairs for: ${missing.join(", ")}.`);
   return lines;
+}
+
+function checkTable(rows) {
+  const check = pairsToCheck(rows);
+  if (check.length === 0) return "";
+  return `### Pairs to check by hand (difference over ${CHECK_ABOVE_PCT}%)
+
+| City | Hotel | Board | Free cancellation | Non-refundable | Difference |
+| --- | --- | --- | --- | --- | ---: |
+${check.map(r => `| ${r.cityName} | ${r.hotel} | ${r.board} | ${r.refundableRoom}: ${r.refundablePrice} | ${r.nonRefundableRoom}: ${r.nonRefundablePrice} | ${signed(r.differencePct)} |`).join("\n")}
+
+`;
 }
 
 export function reportMarkdown(snapshot, summary, rows) {
@@ -222,6 +279,9 @@ All pairs: [\`results.csv\`](results.csv). City summary: [\`summary.json\`](summ
 ## Findings
 
 ${findings(summary, rows).map(line => "- " + line).join("\n")}
+
+${checkTable(rows)}
+For what these numbers mean, see [\`CONCLUSIONS.md\`](CONCLUSIONS.md).
 
 ## Limitations
 

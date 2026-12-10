@@ -34,6 +34,17 @@ Available in **English and Hebrew** (right-to-left): [English](https://adirbd97.
 - Clear error messages (invalid city, dates, no hotels found, service unavailable).
 - Responsive layout for desktop and mobile.
 
+## Key findings (12 cities, 100 comparable offers, December 2026)
+
+![Median price difference between free-cancellation and non-refundable rates, by city](research/analysis/flexibility-by-city.svg)
+
+- Free cancellation cost a median of only **+3.7%** more than non-refundable.
+- In **40%** of cases, the free-cancellation rate was the same price or **cheaper**.
+- Free cancellation ended a median of **3 days** before check-in, from under 2 days to over 4 days.
+- 3 suspicious pairs turned out to compare different rooms (and one data error); removing them does not change the results.
+
+Full report: [`REPORT.md`](research/analysis/REPORT.md) · What it means: [`CONCLUSIONS.md`](research/analysis/CONCLUSIONS.md)
+
 ## Architecture
 
 ```
@@ -117,7 +128,7 @@ Requires Node.js 22 or later. From the project folder:
 node --test
 ```
 
-**106 unit tests** (no browser, no network):
+**110 unit tests** (no browser, no network):
 
 - **Fee calculation (13):** equivalence partitions (free, partial, full, unknown),
   boundary values (one minute before and exactly at each deadline), non-refundable offers.
@@ -128,7 +139,8 @@ node --test
 - **Worker (56):** input validation (guests 0/1/8/9, hotel names, hotel IDs), city list cleaning,
   and the whole Worker with a fake LiteAPI (routing, caching, hotel search, chosen hotels,
   "no availability", error handling, the API key header).
-- **Analysis (7):** medians, comparable pairs, CSV and chart escaping, computed findings.
+- **Analysis (11):** medians and quartiles, comparable pairs, the small-sample rule, outlier flags,
+  CSV and chart escaping, chart label overlap, computed findings.
 
 **27 browser tests** (`e2e/site.e2e.mjs`) open the real page in Chromium, with a fake Worker:
 hotel search (including waiting until typing stops), one and two hotels, the recommendation,

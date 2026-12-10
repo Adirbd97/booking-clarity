@@ -45,9 +45,24 @@ All pairs: [`results.csv`](results.csv). City summary: [`summary.json`](summary.
 ## Findings
 
 - Across all 100 comparable pairs in 12 cities, the median free-cancellation rate was +3.7% compared with the non-refundable rate for the same hotel and board type.
+- Half of the pairs were between −6.9% and +12.2% (the middle 50%).
 - In 40 of 100 pairs (40%), the free-cancellation rate was the same price or cheaper, so flexibility cost nothing.
-- Flexibility was most expensive in Seoul (median +17.6%, 3 pairs) and cheapest in Tel Aviv (median −18.1%, 2 pairs).
+- With the website's rule (free cancellation is worth up to 5% more), flexibility would be recommended in 59 of 100 pairs (59%).
+- Among cities with at least 5 pairs, flexibility was most expensive in Phuket (median +11.3%, 10 pairs) and cheapest in Manila (median −6.9%, 8 pairs).
+- Too few pairs to judge (under 5): Seoul (3), Tel Aviv (2).
 - Free cancellation typically ended about 73 hours (3.0 days) before a 14:00 check-in.
+- 3 pairs differ by more than 50% and are listed below for a manual check.
+
+### Pairs to check by hand (difference over 50%)
+
+| City | Hotel | Board | Free cancellation | Non-refundable | Difference |
+| --- | --- | --- | --- | --- | ---: |
+| Phuket | Blu Monkey Hub and Hotel Phuket | Room Only | Chimpanzee Pod: 125.76 | Deluxe twin Room: 69.93 | +79.8% |
+| Phuket | Blu Monkey Hub and Hotel Phuket | Breakfast Included | Chimpanzee Pod: 138.32 | Deluxe twin Room: 74.58 | +85.5% |
+| Phuket | Bhukitta Boutique Hotel | Room Only | Deluxe Double Room: 98.78 | Deluxe Twin: 1701.01 | −94.2% |
+
+
+For what these numbers mean, see [`CONCLUSIONS.md`](CONCLUSIONS.md).
 
 ## Limitations
 

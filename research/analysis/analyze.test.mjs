@@ -1,7 +1,7 @@
 // Tests for research/analysis/analyze.mjs (made-up numbers, chosen so the answers are easy to check by hand).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { median, leadHours, pairRows, citySummary, toCsv, chartSvg, findings } from "./analyze.mjs";
+import { median, quartiles, leadHours, pairRows, pairsToCheck, citySummary, toCsv, chartSvg, findings } from "./analyze.mjs";
 
 const offer = (price, refundable, freeUntil = null) => ({ room: "Room", price, currency: "USD", refundable, freeCancellationUntil: freeUntil, fees: [] });
 
@@ -72,9 +72,40 @@ test("chart escapes names and labels every bar", () => {
 
 test("findings are computed from the data", () => {
   const rows = pairRows(snapshot);
-  const text = findings(citySummary(snapshot, rows), rows).join("\n");
+  const text = findings(citySummary(snapshot, rows), rows, { minPairs: 1 }).join("\n");
   assert.match(text, /all 3 comparable pairs in 2 cities/);
   assert.match(text, /In 1 of 3 pairs \(33%\)/);
   assert.match(text, /most expensive in New York/);
   assert.match(text, /No comparable pairs for: Singapore \(error\)/);
+});
+
+test("quartiles match Python's statistics.quantiles (exclusive method)", () => {
+  assert.deepEqual(quartiles([1, 2, 3, 4, 5, 6, 7, 8]), [2.25, 4.5, 6.75]);
+  assert.deepEqual(quartiles([10, 20, 30]), [10, 20, 30]);
+  assert.equal(quartiles([5]), null);
+});
+
+test("cities with too few pairs are not called the most or least expensive", () => {
+  const rows = pairRows(snapshot);
+  const text = findings(citySummary(snapshot, rows), rows).join("\n"); // default: at least 5 pairs
+  assert.doesNotMatch(text, /most expensive/);
+  assert.match(text, /Too few pairs to judge \(under 5\): Bangkok \(2\), New York \(1\)/);
+});
+
+test("the website's 5% rule is counted, and very different pairs are flagged", () => {
+  const rows = pairRows(snapshot); // +10%, -5%, +30%
+  const text = findings(citySummary(snapshot, rows), rows).join("\n");
+  assert.match(text, /recommended in 1 of 3 pairs/);
+  assert.deepEqual(pairsToCheck([{ differencePct: 50 }, { differencePct: 50.1 }, { differencePct: -80 }]).length, 2);
+});
+
+test("chart: value labels never overlap the city names, even for the longest bar", () => {
+  const summary = [
+    { cityName: "Tel Aviv", pairs: 2, medianDifferencePct: -18.1 },
+    { cityName: "Seoul", pairs: 3, medianDifferencePct: 17.6 }
+  ];
+  const svg = chartSvg(summary, { checkin: "2027-01-21", nights: 2, currency: "USD", collectedAt: "2026-12-10T00:00:00Z" });
+  const negativeLabelX = Number(/<text x="([\d.]+)"[^>]*text-anchor="end"[^>]*>−18\.1%/.exec(svg)[1]);
+  assert.ok(negativeLabelX - 50 > 170, "label starts after the names column");
+  assert.match(svg, /fill-opacity="0.4"/, "few pairs are drawn lighter");
 });

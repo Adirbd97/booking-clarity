@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2 - December 2026
+
+- First real city comparison: 12 cities, 100 comparable pairs (`research/analysis/REPORT.md`).
+- Written conclusions for travelers and for a booking platform (`research/analysis/CONCLUSIONS.md`).
+- Analysis: quartiles, the share where the site's 5% rule recommends flexibility, a list of pairs to check
+  by hand (over 50% apart), and no "most / least expensive" city with fewer than 5 pairs.
+- Chart: labels no longer overlap city names; cities with few pairs are drawn lighter.
+
 ## 3.1 - December 2026
 
 - **Search a specific hotel by name** instead of seeing the first 6 hotels of the city.
